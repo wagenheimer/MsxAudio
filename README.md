@@ -2,14 +2,16 @@
 
 <img src="docs/media/icon.png" alt="MSXScope" width="112" align="right">
 
-**MSX audio for .NET.** Emulation of the two chips of the MSX (the **AY-3-8910 PSG** and the **Konami SCC**),
-VGM playback and recording, a game-ready streaming engine with its own `.msxaudio` library format, an
-**automatic mixer** that makes the old chips sound modern, **export to WAV / MP3 / MIDI**, and
-**extraction of music straight from a ROM** (an in-process MSX runs the cartridge's own sound driver).
+**MSX audio for .NET, and a desktop MSX music player.** Emulation of the two chips of the MSX (the
+**AY-3-8910 PSG** and the **Konami SCC**), VGM playback and recording, a game-ready streaming engine with
+its own `.msxaudio` library format, an **automatic mixer** that makes the old chips sound modern,
+**export to WAV / MP3 / MIDI**, and **extraction of music straight from a cartridge ROM** (an in-process
+MSX runs the game's own sound driver).
 
 **MSXScope** is the visual player that comes with it: every channel of both chips live, spectrum,
-piano roll, a playable piano that uses the song's own instruments, an assistant that exports music from a
-cartridge, and GIF/MP4 recording.
+piano roll, a playable piano that uses the song's own instruments, a three-step assistant that extracts
+the soundtrack from a ROM, and GIF/MP4 recording. Open a VGM or a `.msxaudio` pack, or drop a cartridge
+on the window and let it find every song.
 
 [![NuGet](https://img.shields.io/nuget/v/Wagenheimer.MsxAudio?logo=nuget&label=Wagenheimer.MsxAudio)](https://www.nuget.org/packages/Wagenheimer.MsxAudio)
 [![NuGet](https://img.shields.io/nuget/v/Wagenheimer.MsxAudio.MonoGame?logo=nuget&label=Wagenheimer.MsxAudio.MonoGame)](https://www.nuget.org/packages/Wagenheimer.MsxAudio.MonoGame)
@@ -26,7 +28,18 @@ dotnet add package Wagenheimer.MsxAudio            # engine-agnostic core (pure 
 dotnet add package Wagenheimer.MsxAudio.MonoGame  # optional MonoGame bridge
 ```
 
-<p align="center"><img src="docs/media/visualizer.gif" alt="MSXScope playing King's Valley" width="900"></p>
+<p align="center"><img src="docs/media/visualizer.gif" alt="MSXScope playing music extracted from a King's Valley cartridge" width="900"></p>
+
+<p align="center">
+  <a href="https://github.com/wagenheimer/MsxAudio/releases/latest"><strong>Download MSXScope</strong></a>
+  &middot; <a href="https://wagenheimer.github.io/MsxAudio/">Website</a>
+  &middot; Windows, Linux and macOS &middot; self-contained, no .NET install needed
+</p>
+
+| Extracting the soundtrack from a cartridge | Playing the extracted songs |
+| :---: | :---: |
+| ![MSXScope recognising an MSX cartridge and extracting its music](docs/media/export-1-rom.png) | ![MSXScope playing tracks extracted from a ROM](docs/media/export-3-running.png) |
+| *Point MSXScope at a ROM: it recognises the game and runs its own sound driver.* | *Every extracted song joins the shared library, ready to play, remix and export.* |
 
 ## Highlights
 
@@ -71,6 +84,7 @@ dotnet add package Wagenheimer.MsxAudio.MonoGame  # optional MonoGame bridge
 - [Versioning](#versioning)
 - [Status and roadmap](#status-and-roadmap)
 - [Tests](#tests)
+- [Frequently asked questions](#frequently-asked-questions)
 - [Credits and legal](#credits-and-legal)
 
 ---
@@ -776,6 +790,51 @@ the built-in MSX machine (every mapper, the SCC window rule, slots and `ENASLT`,
 timing, T-state timestamps, 50/60 Hz, mapper detection including odd-sized ROMs, the diagnosis, the bank-aware
 sound scan), the **auto mix** (roles, tempo, echo timing), **loudness** (LUFS of a sine, gating, normalisation),
 **MIDI** (tracks, notes, chords, pitch bend, expression, tempo and grid) and the **openMSX locator**.
+
+## Frequently asked questions
+
+### What is MSXScope?
+
+MSXScope is the desktop player that ships with this repository. It plays VGM files and `.msxaudio`
+packages, shows every PSG and SCC channel in real time, and can extract the soundtrack of an MSX
+cartridge into VGM files you keep.
+
+### Can I play MSX music without the original hardware?
+
+Yes. MSXScope renders the PSG and the SCC in software at 4-8x oversampling, so a VGM or an extracted pack
+sounds like the chip without an MSX, an emulator or a capture card.
+
+### How do I extract music from an MSX ROM?
+
+Open the extraction assistant, choose the cartridge, let it recognise the game and press the button. It
+can drive openMSX, which it downloads and installs for you, or use the built-in extractor. Every song is
+written as a VGM and collected into a `.msxaudio` package.
+
+### Does it support Konami SCC games?
+
+Yes. The SCC (K051649) is emulated with the MAME/libvgm core: five wavetable channels, key-on at `0x8F`,
+and channel 5 sharing the wave of channel 4.
+
+### Can I export the music to MP3 or MIDI?
+
+Yes. Export the current song or a whole list to WAV, MP3 (LAME) and MIDI, with loops repeated, a fade-out
+and loudness normalised to -14 LUFS. The MIDI carries the detected tempo, notes on a 16th grid, arpeggios
+as held chords and vibrato as pitch bend.
+
+### Do I need openMSX?
+
+No. openMSX is the reference path and improves recognition for some cartridges, but the built-in
+extractor works on its own. When openMSX is used, the player fetches it from the project's own releases.
+
+### Is it free?
+
+The code is MIT licensed, and both the player and the library are free to use, including in commercial
+games. ROMs and extracted game music are not distributed: you supply your own cartridge.
+
+### Can I use the library in my own game?
+
+Yes. `Wagenheimer.MsxAudio` is engine-agnostic and targets .NET 10; `Wagenheimer.MsxAudio.MonoGame` adds
+a streaming `DynamicSoundEffectInstance` player and a host that keeps library, engine and player in sync.
 
 ## Credits and legal
 
