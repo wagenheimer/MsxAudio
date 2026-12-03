@@ -96,7 +96,13 @@ figcaption { color: var(--muted); font-size: .88rem; margin-top: .6rem; text-ali
 .fact-label { color: var(--muted); font-size: .85rem; }
 
 .section { padding: 4rem 0; }
-.section.alt { background: var(--bg-alt); border-block: 1px solid var(--line); }
+.section.alt {
+  background: var(--bg-alt);
+  border: 1px solid var(--line);
+  border-radius: .9rem;
+  padding: 2.8rem 2.2rem;
+  margin-block: 1.6rem;
+}
 .section h2 { font-size: clamp(1.6rem, 3.4vw, 2.2rem); margin: 0 0 .8rem; letter-spacing: -.01em; }
 .section-lede { color: #c3cbd3; max-width: 44rem; margin: 0 0 2rem; }
 
@@ -152,6 +158,7 @@ details p { color: #c3cbd3; margin: .7rem 0 0; }
 @media (max-width: 860px) {
   .facts { grid-template-columns: repeat(2, 1fr); }
   .grid-2, .steps, .split, .download-grid { grid-template-columns: 1fr; }
+  .section.alt { padding: 2rem 1.2rem; }
   nav { gap: .8rem; font-size: .9rem; }
   .hero { padding-top: 3rem; }
 }
