@@ -836,6 +836,12 @@ games. ROMs and extracted game music are not distributed: you supply your own ca
 Yes. `Wagenheimer.MsxAudio` is engine-agnostic and targets .NET 10; `Wagenheimer.MsxAudio.MonoGame` adds
 a streaming `DynamicSoundEffectInstance` player and a host that keeps library, engine and player in sync.
 
+## Related projects
+
+- [King's Valley II remake](https://github.com/wagenheimer/kings-valley-2) — the game this engine was built for.
+- [King's Valley I reconstruction](https://github.com/wagenheimer/kings-valley-1) — the 1985 original, rebuilt from the cartridge.
+- [All MSX projects](https://wagenheimer.github.io/) — the hub with the three project sites.
+
 ## Credits and legal
 
 - **emu2149** (PSG), **MAME / libvgm** (SCC), **openMSX** (reference and `softwaredb.xml`), **MonoGame**,
