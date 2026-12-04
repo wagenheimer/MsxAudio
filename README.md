@@ -32,7 +32,7 @@ dotnet add package Wagenheimer.MsxAudio.MonoGame  # optional MonoGame bridge
 
 <p align="center">
   <a href="https://github.com/wagenheimer/MsxAudio/releases/latest"><strong>Download MSXScope</strong></a>
-  &middot; <a href="https://wagenheimer.github.io/MsxAudio/">Website</a>
+  &middot; <a href="https://msx.wagenheimer.com/MsxAudio/">Website</a>
   &middot; Windows, Linux and macOS &middot; self-contained, no .NET install needed
 </p>
 
@@ -840,7 +840,7 @@ a streaming `DynamicSoundEffectInstance` player and a host that keeps library, e
 
 - [King's Valley II remake](https://github.com/wagenheimer/kings-valley-2) — the game this engine was built for.
 - [King's Valley I reconstruction](https://github.com/wagenheimer/kings-valley-1) — the 1985 original, rebuilt from the cartridge.
-- [All MSX projects](https://wagenheimer.github.io/) — the hub with the three project sites.
+- [All MSX projects](https://msx.wagenheimer.com/) — the hub with the three project sites.
 
 ## Credits and legal
 

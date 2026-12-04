@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://wagenheimer.github.io/MsxAudio/sitemap.xml
+Sitemap: https://msx.wagenheimer.com/MsxAudio/sitemap.xml
