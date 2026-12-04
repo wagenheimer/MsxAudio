@@ -260,7 +260,8 @@ and openMSX profile extraction record the resolved ROM hash and extractor versio
 with known ROM hashes reject a mismatch. MSXScope writes identified profile extractions to the canonical
 variant path; manual output folders remain possible. Existing output is not silently overwritten by the
 extraction assistant. Unknown profiles retain their existing filename-based output and carry no guessed
-variant. The bundled King's Valley II profile identifies **MSX1 only**; no MSX2 profile is implied.
+variant. The bundled King's Valley II profiles identify each hardware recipe separately: **MSX1**, **MSX1 slot-2**, **MSX2 SCC**,
+**MSX2 slot-2** and the **MSX2 Edit Contest** (`profiles/kingsvalley2*.json`); one never borrows another's driver.
 
 For an already running older installation, rebuild/install the updated MSXScope to get auto-discovery.
 The game must adopt these library APIs to publish new version-separated packages. Its old mixed package
@@ -744,7 +745,7 @@ docs/                                 EXTRACTION.md (deep dive), screenshots
 
 ## Versioning
 
-The library follows [Semantic Versioning](https://semver.org/) (`Wagenheimer.MsxAudio` is at 1.1.0) and the changelog is in
+The library follows [Semantic Versioning](https://semver.org/) (`Wagenheimer.MsxAudio` is at 1.3.0) and the changelog is in
 [CHANGELOG.md](CHANGELOG.md). **MSXScope** takes its version from the git tag through
 [MinVer](https://github.com/adamralph/minver):
 
@@ -783,7 +784,7 @@ traceable to a commit without hand-editing a version file.
 ## Tests
 
 ```bash
-dotnet test MsxAudio.slnx      # 94 tests
+dotnet test MsxAudio.slnx      # 167 tests; 2 need a local cartridge and are skipped without one
 ```
 
 Covers chip frequencies (PSG/SCC formulas), VGM parse/write round trip, loop detection, package IO (including edit

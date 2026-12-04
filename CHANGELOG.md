@@ -6,6 +6,21 @@ All notable changes to this package are documented here. The format follows
 
 ## [Unreleased]
 
+## [1.3.0] - 2026-11-26
+
+### Added
+- More King's Valley II cartridge identities: original GoodMSX, JoySNES, Ulver, alternate MSX2 and the
+  official Edit Contest, alongside the revisions already verified.
+- Separate ASCII8 / external SCC slot-2 profiles that use each cartridge's own ROM-to-RAM sound helpers,
+  without borrowing another cartridge's driver.
+- `FindAllByGameVariant`, for tools that need every hardware recipe of an edition. Default lookup and
+  exact-ROM lookup remain available and return fresh profile instances.
+
+### Changed
+- Package reuse can require an exact expected ROM SHA-1, so a cached package from an alias revision is not
+  reused for a different input.
+- Library package versions moved to 1.3.0; MSXScope builds take their version from the release tag.
+
 ## [1.2.0] - 2026-11-25
 
 ### Fixed
