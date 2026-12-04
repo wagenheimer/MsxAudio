@@ -13,6 +13,8 @@ piano roll, a playable piano that uses the song's own instruments, a three-step 
 the soundtrack from a ROM, and GIF/MP4 recording. Open a VGM or a `.msxaudio` pack, or drop a cartridge
 on the window and let it find every song.
 
+**Why I built it:** when computing moved to the PC I traded Konami's MSX music for a PC speaker, and I still listen to those soundtracks today. The story is in [MSXScope: Konami's MSX Music, Straight From the Cartridge](https://wagenheimer.com/blog/msxscope-extract-music-from-msx-roms), and all my MSX projects live at [msx.wagenheimer.com](https://msx.wagenheimer.com/).
+
 [![NuGet](https://img.shields.io/nuget/v/Wagenheimer.MsxAudio?logo=nuget&label=Wagenheimer.MsxAudio)](https://www.nuget.org/packages/Wagenheimer.MsxAudio)
 [![NuGet](https://img.shields.io/nuget/v/Wagenheimer.MsxAudio.MonoGame?logo=nuget&label=Wagenheimer.MsxAudio.MonoGame)](https://www.nuget.org/packages/Wagenheimer.MsxAudio.MonoGame)
 [![Downloads](https://img.shields.io/nuget/dt/Wagenheimer.MsxAudio)](https://www.nuget.org/packages/Wagenheimer.MsxAudio)
