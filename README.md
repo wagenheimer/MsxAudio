@@ -843,6 +843,7 @@ a streaming `DynamicSoundEffectInstance` player and a host that keeps library, e
 
 - [King's Valley II remake](https://github.com/wagenheimer/kings-valley-2) — the game this engine was built for.
 - [King's Valley I reconstruction](https://github.com/wagenheimer/kings-valley-1) — the 1985 original, rebuilt from the cartridge.
+- [MsxGraphics](https://github.com/wagenheimer/MsxGraphics) — the sister library for the video side: TMS9918/V9938 decoding and extraction reports.
 - [All MSX projects](https://msx.wagenheimer.com/) — the hub with the three project sites.
 
 ## Credits and legal
