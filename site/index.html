@@ -6,11 +6,16 @@
 <title>MSXScope - MSX music player and ROM soundtrack extractor</title>
 <meta name="description" content="Play VGM and .msxaudio packs, extract music from MSX cartridge ROMs, watch every PSG and SCC channel and export to WAV, MP3 or MIDI. Free and open source for Windows, Linux and macOS.">
 <link rel="canonical" href="https://msx.wagenheimer.com/MsxAudio/">
-<meta name="theme-color" content="#0c0e11">
-<meta name="author" content="wagenheimer">
+<link rel="alternate" hreflang="en" href="https://msx.wagenheimer.com/MsxAudio/">
+<link rel="alternate" hreflang="pt-BR" href="https://msx.wagenheimer.com/MsxAudio/pt/">
+<link rel="alternate" hreflang="x-default" href="https://msx.wagenheimer.com/MsxAudio/">
+<meta name="theme-color" content="#3c38b4">
+<meta name="author" content="Cezar Wagenheimer">
 
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="MSXScope">
+<meta property="og:site_name" content="Cezar's MSX workshop">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="pt_BR">
 <meta property="og:title" content="MSXScope - MSX music player and ROM soundtrack extractor">
 <meta property="og:description" content="Play VGM and .msxaudio packs, extract the soundtrack from an MSX cartridge, remix PSG and SCC channels and export to WAV, MP3 or MIDI.">
 <meta property="og:url" content="https://msx.wagenheimer.com/MsxAudio/">
@@ -24,6 +29,7 @@
 <meta name="twitter:image" content="https://msx.wagenheimer.com/MsxAudio/assets/spectrum.png">
 
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/barlow-condensed-800-italic-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="styles.css">
 
 <script type="application/ld+json">
@@ -51,7 +57,7 @@
     "Export to WAV, MP3 and MIDI",
     "Automatic mixing profiles"
   ],
-  "author": { "@type": "Person", "name": "wagenheimer", "url": "https://github.com/wagenheimer" }
+  "author": { "@type": "Person", "name": "Cezar Wagenheimer", "url": "https://wagenheimer.com" }
 }
 </script>
 
@@ -104,145 +110,158 @@
 }
 </script>
 </head>
-<body>
+<body class="p-scope">
 <a class="skip" href="#main">Skip to content</a>
 
-<header class="site-header">
-  <div class="wrap header-inner">
-    <a class="brand" href="./">
-      <img src="assets/icon.png" alt="" width="28" height="28">
-      <span>MSXScope</span>
-    </a>
+<header class="bar">
+  <div class="wrap bar-inner">
+    <a class="brand" href="./"><span class="brand-cart brand-cart--scope" aria-hidden="true"></span>MSXScope</a>
     <nav aria-label="Main">
-      <a href="https://msx.wagenheimer.com/">All projects</a>
-      <a href="#player">Player</a>
-      <a href="#extract">Extraction</a>
-      <a href="#library">Library</a>
-      <a href="#download">Download</a>
-      <a href="https://github.com/wagenheimer/MsxAudio">GitHub</a>
+      <ul>
+        <li><a href="https://msx.wagenheimer.com/">Workshop</a></li>
+        <li><a href="#player">Player</a></li>
+        <li><a href="#extract">Extraction</a></li>
+        <li><a href="#library">Library</a></li>
+        <li><a href="#download">Download</a></li>
+      </ul>
     </nav>
+    <div class="lang" aria-label="Language"><span aria-current="true" lang="en">EN</span><a href="pt/" hreflang="pt-BR" lang="pt-BR">PT</a></div>
   </div>
 </header>
 
 <main id="main">
-  <section class="hero wrap">
-    <p class="eyebrow">PSG &middot; SCC &middot; VGM &middot; .msxaudio</p>
-    <h1>MSX music, straight from the cartridge</h1>
-    <p class="lede">
-      <strong>MSXScope</strong> plays VGM files and <code>.msxaudio</code> packs, shows every channel of the
-      AY-3-8910 and the Konami SCC, extracts the soundtrack from an MSX ROM and exports it to
-      <strong>WAV, MP3 or MIDI</strong>. Free and open source for Windows, Linux and macOS.
-    </p>
-    <p class="lede">I still listen to Konami's MSX soundtracks today, so I built the player I always wanted for them.</p>
-    <p class="cta-row">
-      <a class="btn btn-primary" href="https://github.com/wagenheimer/MsxAudio/releases/latest">Download MSXScope</a>
-      <a class="btn btn-ghost" href="https://github.com/wagenheimer/MsxAudio">View source</a>
-    </p>
-    <figure class="hero-shot">
-      <img src="assets/visualizer.gif" alt="MSXScope playing a song extracted from a King's Valley cartridge, with live channel meters" width="640" height="360">
-      <figcaption>Playing a soundtrack extracted from a cartridge. Everything you see is rendered live from the chip registers.</figcaption>
-    </figure>
-  </section>
-
-  <section class="wrap facts" aria-label="Key facts">
-    <div class="fact"><span class="fact-value">2</span><span class="fact-label">chips emulated</span></div>
-    <div class="fact"><span class="fact-value">0.998</span><span class="fact-label">spectral match with openMSX</span></div>
-    <div class="fact"><span class="fact-value">5</span><span class="fact-label">SCC wavetable channels</span></div>
-    <div class="fact"><span class="fact-value">3</span><span class="fact-label">export formats</span></div>
-  </section>
-
-  <section class="wrap section" id="player">
-    <h2>A player built for chip music</h2>
-    <p class="section-lede">
-      Not a sample player: MSXScope renders the register writes themselves, so a song loops seamlessly and
-      every voice is visible while it plays. Per-channel strips show the note, the volume and the pan of each
-      PSG and SCC channel.
-    </p>
-    <div class="grid-2">
-      <figure>
-        <img src="assets/spectrum.png" alt="MSXScope spectrum view with PSG and SCC channel strips" width="1280" height="720" loading="lazy">
-        <figcaption>Spectrum and channel strips: what each of the eight voices is doing right now.</figcaption>
-      </figure>
-      <figure>
-        <img src="assets/piano-roll.png" alt="MSXScope piano roll showing the notes of an extracted MSX song" width="1280" height="720" loading="lazy">
-        <figcaption>Piano roll: the notes decoded from the chip writes, ready to read or export.</figcaption>
-      </figure>
-      <figure>
-        <img src="assets/profiles.png" alt="MSXScope mixing profiles applied to an MSX song" width="1280" height="720" loading="lazy">
-        <figcaption>Mixing profiles: the automatic mixer balances tune, bass, arpeggios and drums.</figcaption>
-      </figure>
-      <figure>
-        <img src="assets/tracks-packs.png" alt="MSXScope track list grouped into packs" width="1280" height="720" loading="lazy">
-        <figcaption>Packs and tracks: keep a whole game's soundtrack in one library and organise it.</figcaption>
-      </figure>
+  <section class="hero">
+    <div class="wrap">
+      <article class="cart cart--scope hero-cart">
+        <div class="label">
+          <p class="label-row"><b>PSG &middot; SCC &middot; VGM &middot; .msxaudio</b><span>Player and extractor &middot; open source</span></p>
+          <h1 class="label-title">MSXScope</h1>
+          <p class="sub">MSX music, straight from the cartridge</p>
+          <p class="label-text">
+            Plays VGM files and <code>.msxaudio</code> packs, shows every channel of the AY-3-8910 and the
+            Konami SCC, extracts the soundtrack from an MSX ROM and exports it to <strong>WAV, MP3 or MIDI</strong>.
+            Free for Windows, Linux and macOS.
+          </p>
+          <p class="label-status">v1.3.0 &middot; self-contained &middot; also a .NET library</p>
+          <p class="label-foot label-foot--hero"><a class="get" href="https://github.com/wagenheimer/MsxAudio/releases/latest"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2v11m0 0-4.5-4.5M10 13l4.5-4.5M3 17h14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square"/></svg>Download MSXScope</a><a class="src" href="https://github.com/wagenheimer/MsxAudio">View source</a></p>
+          <figure class="label-art">
+            <img src="assets/visualizer.gif" width="640" height="360" alt="MSXScope playing a song extracted from a King's Valley cartridge, with live channel meters">
+            <figcaption>Playing a soundtrack extracted from a cartridge. Everything you see is rendered live from the chip registers.</figcaption>
+          </figure>
+        </div>
+      </article>
     </div>
   </section>
 
-  <section class="wrap section alt" id="extract">
-    <h2>Extract the soundtrack from a ROM</h2>
-    <p class="section-lede">
-      The assistant runs an in-process MSX that executes the cartridge's own sound driver, so the music comes
-      out exactly as the game plays it. You point it at the cartridge and the game plays its own music for you.
-    </p>
-    <ol class="extract-steps">
-      <li>
-        <div class="step-text">
-          <span class="step-num">01</span>
-          <h3>Point at the cartridge</h3>
-          <p>Choose the ROM file. MSXScope identifies the game and the mapper from its own database.</p>
-        </div>
-        <img src="assets/export-1-rom.png" alt="Selecting an MSX cartridge ROM in MSXScope" width="1280" height="720" loading="lazy">
-      </li>
-      <li>
-        <div class="step-text">
-          <span class="step-num">02</span>
-          <h3>Pick the method</h3>
-          <p>Use the built-in extractor, or let MSXScope download and drive openMSX as the reference path.</p>
-        </div>
-        <img src="assets/export-2-method.png" alt="Choosing the extraction method in MSXScope" width="1280" height="720" loading="lazy">
-      </li>
-      <li>
-        <div class="step-text">
-          <span class="step-num">03</span>
-          <h3>Press extract</h3>
-          <p>Every song is captured as a VGM and collected into a <code>.msxaudio</code> package you can replay.</p>
-        </div>
-        <img src="assets/export-3-running.png" alt="MSXScope extracting every song from an MSX ROM" width="1280" height="720" loading="lazy">
-      </li>
-    </ol>
+  <section class="section">
+    <div class="wrap">
+      <div class="note">
+        <h2 class="h2">Why I built it</h2>
+        <p>
+          I still listen to Konami's MSX soundtracks today. When the PC replaced my MSX, that music went
+          quiet for years &mdash; a PC speaker can't do the SCC justice. So I built the player I always
+          wanted for them: one that lets the cartridge play its own music again and shows me every voice while it does.
+        </p>
+        <p><a href="https://wagenheimer.com/blog/msxscope-extract-music-from-msx-roms">The story behind it, on the blog</a>.</p>
+        <p class="sign">Cezar</p>
+      </div>
+    </div>
   </section>
 
-  <section class="wrap section" id="export">
-    <div class="split">
+  <section class="section" id="player">
+    <div class="wrap">
+      <h2>A player built for chip music</h2>
+      <p class="section-intro">
+        Not a sample player: MSXScope renders the register writes themselves, so a song loops seamlessly and
+        every voice is visible while it plays. Per-channel strips show the note, the volume and the pan of each
+        PSG and SCC channel.
+      </p>
+      <dl class="spec">
+        <div><dt>Chips</dt><dd>PSG (AY-3-8910) and Konami SCC, both emulated</dd></div>
+        <div><dt>Fidelity</dt><dd>0.998 spectral match with openMSX</dd></div>
+        <div><dt>SCC</dt><dd>5 wavetable channels</dd></div>
+        <div><dt>Export</dt><dd>WAV, MP3 and MIDI</dd></div>
+      </dl>
+      <div class="screens gap-top">
+        <figure class="screen">
+          <img src="assets/spectrum.png" alt="MSXScope spectrum view with PSG and SCC channel strips" width="1280" height="720" loading="lazy">
+          <figcaption>Spectrum and channel strips: what each of the eight voices is doing right now.</figcaption>
+        </figure>
+        <figure class="screen">
+          <img src="assets/piano-roll.png" alt="MSXScope piano roll showing the notes of an extracted MSX song" width="1280" height="720" loading="lazy">
+          <figcaption>Piano roll: the notes decoded from the chip writes, ready to read or export.</figcaption>
+        </figure>
+        <figure class="screen">
+          <img src="assets/profiles.png" alt="MSXScope mixing profiles applied to an MSX song" width="1280" height="720" loading="lazy">
+          <figcaption>Mixing profiles: the automatic mixer balances tune, bass, arpeggios and drums.</figcaption>
+        </figure>
+        <figure class="screen">
+          <img src="assets/tracks-packs.png" alt="MSXScope track list grouped into packs" width="1280" height="720" loading="lazy">
+          <figcaption>Packs and tracks: keep a whole game's soundtrack in one library.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="extract">
+    <div class="wrap">
+      <h2>Extract the soundtrack from a ROM</h2>
+      <p class="section-intro">
+        The assistant runs an in-process MSX that executes the cartridge's own sound driver, so the music comes
+        out exactly as the game plays it. You point it at the cartridge and the game plays its own music for you.
+      </p>
+      <ol class="steps">
+        <li>
+          <h3>Point at the cartridge</h3>
+          <p>Choose the ROM file. MSXScope identifies the game and the mapper from its own database.</p>
+          <img src="assets/export-1-rom.png" alt="Selecting an MSX cartridge ROM in MSXScope" width="1280" height="720" loading="lazy">
+        </li>
+        <li>
+          <h3>Pick the method</h3>
+          <p>Use the built-in extractor, or let MSXScope download and drive openMSX as the reference path.</p>
+          <img src="assets/export-2-method.png" alt="Choosing the extraction method in MSXScope" width="1280" height="720" loading="lazy">
+        </li>
+        <li>
+          <h3>Press extract</h3>
+          <p>Every song is captured as a VGM and collected into a <code>.msxaudio</code> package you can replay.</p>
+          <img src="assets/export-3-running.png" alt="MSXScope extracting every song from an MSX ROM" width="1280" height="720" loading="lazy">
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="section" id="export">
+    <div class="wrap split">
       <div>
         <h2>Export anywhere</h2>
-        <p>
+        <p class="soft">
           Render the current song or a whole list to <strong>WAV</strong>, <strong>MP3</strong> (LAME) and
           <strong>MIDI</strong>. Loops are repeated, the end fades out and every track lands at the same
           loudness (<strong>-14 LUFS</strong>), so a soundtrack album sounds like an album.
         </p>
-        <ul class="checks">
-          <li>MIDI with detected tempo, notes on a 16th grid and arpeggios as held chords</li>
-          <li>Vibrato written as pitch bend, chip volume as expression</li>
-          <li>Optional per-channel stems for remixing</li>
-        </ul>
+        <dl class="spec">
+          <div><dt>MIDI</dt><dd>Detected tempo, notes on a 16th grid and arpeggios as held chords.</dd></div>
+          <div><dt>Expression</dt><dd>Vibrato written as pitch bend, chip volume as expression.</dd></div>
+          <div><dt>Stems</dt><dd>Optional per-channel stems for remixing.</dd></div>
+        </dl>
       </div>
-      <figure>
+      <figure class="screen">
         <img src="assets/export-audio.png" alt="MSXScope export dialog for WAV, MP3 and MIDI" width="1280" height="720" loading="lazy">
         <figcaption>The export dialog: format, loops, fade-out and normalisation.</figcaption>
       </figure>
     </div>
   </section>
 
-  <section class="wrap section alt" id="library">
-    <h2>Use it in your game</h2>
-    <p class="section-lede">
-      The engine is engine-agnostic and targets .NET 10. The MonoGame bridge adds a streaming player, so a
-      game can ship a few kilobytes of VGM instead of megabytes of audio.
-    </p>
-    <pre><code>dotnet add package Wagenheimer.MsxAudio
+  <section class="section" id="library">
+    <div class="wrap">
+      <h2>Use it in your game</h2>
+      <p class="section-intro">
+        The engine is engine-agnostic and targets .NET 10. The MonoGame bridge adds a streaming player, so a
+        game can ship a few kilobytes of VGM instead of megabytes of audio.
+      </p>
+      <pre><code>dotnet add package Wagenheimer.MsxAudio
 dotnet add package Wagenheimer.MsxAudio.MonoGame</code></pre>
-    <pre><code>using Wagenheimer.MsxAudio.Songs;
+      <pre><code>using Wagenheimer.MsxAudio.Songs;
 using Wagenheimer.MsxAudio.Playback;
 using Wagenheimer.MsxAudio.Mixing;
 
@@ -251,83 +270,87 @@ using var engine  = new MsxAudioEngine(library, AudioProfile.Auto);
 
 engine.PlaySong("stage_a");   // the loop comes from the manifest
 engine.PlaySample("jump");    // short VGM or WAV clip</code></pre>
-    <p class="muted">
-      The package format, the CLI tool and the validation notes are documented in the
-      <a href="https://github.com/wagenheimer/MsxAudio#readme">repository README</a>.
-    </p>
-  </section>
-
-  <section class="wrap section" id="download">
-    <h2>Download</h2>
-    <p class="section-lede">
-      <strong>MSXScope v1.3.0</strong> is self-contained: unpack it and run, no .NET install needed.
-    </p>
-    <div class="download-grid">
-      <a class="download-card" href="https://github.com/wagenheimer/MsxAudio/releases/latest">
-        <span class="os">Windows</span><span class="arch">x64 &middot; arm64 &middot; .zip</span>
-      </a>
-      <a class="download-card" href="https://github.com/wagenheimer/MsxAudio/releases/latest">
-        <span class="os">Linux</span><span class="arch">x64 &middot; arm64 &middot; .tar.gz</span>
-      </a>
-      <a class="download-card" href="https://github.com/wagenheimer/MsxAudio/releases/latest">
-        <span class="os">macOS</span><span class="arch">Intel &middot; Apple silicon &middot; .tar.gz</span>
-      </a>
+      <p class="soft small">The package format, the CLI tool and the validation notes are documented in the <a href="https://github.com/wagenheimer/MsxAudio#readme">repository README</a>.</p>
     </div>
-    <p class="muted">
-      macOS may ask to confirm the first launch because the app is not code-signed. The
-      <code>profiles/</code> folder with ready-made extraction profiles travels with the player.
-    </p>
   </section>
 
-  <section class="wrap section alt" id="faq">
-    <h2>Frequently asked questions</h2>
-    <details>
-      <summary>What is MSXScope?</summary>
-      <p>MSXScope is the desktop player that ships with the MsxAudio repository. It plays VGM files and <code>.msxaudio</code> packages, shows every PSG and SCC channel in real time, and extracts the soundtrack of an MSX cartridge into VGM files you keep.</p>
-    </details>
-    <details>
-      <summary>Can I play MSX music without the original hardware?</summary>
-      <p>Yes. MSXScope renders the PSG and the SCC in software at 4-8x oversampling, so a VGM or an extracted pack sounds like the chip without an MSX, an emulator or a capture card.</p>
-    </details>
-    <details>
-      <summary>How do I extract music from an MSX ROM?</summary>
-      <p>Open the extraction assistant, choose the cartridge, let it recognise the game and press the button. It can drive openMSX, which it downloads and installs for you, or use the built-in extractor. Every song is written as a VGM and collected into a <code>.msxaudio</code> package.</p>
-    </details>
-    <details>
-      <summary>Does it support Konami SCC games?</summary>
-      <p>Yes. The SCC (K051649) is emulated with the MAME/libvgm core: five wavetable channels, key-on at <code>0x8F</code>, and channel 5 sharing the wave of channel 4.</p>
-    </details>
-    <details>
-      <summary>Can I export the music to MP3 or MIDI?</summary>
-      <p>Yes. Export the current song or a whole list to WAV, MP3 and MIDI, with loops repeated, a fade-out and loudness normalised to -14 LUFS. The MIDI carries the detected tempo, notes on a 16th grid, arpeggios as held chords and vibrato as pitch bend.</p>
-    </details>
-    <details>
-      <summary>Do I need openMSX?</summary>
-      <p>No. openMSX is the reference path and improves recognition for some cartridges, but the built-in extractor works on its own. When openMSX is used, the player fetches it from the project's own releases.</p>
-    </details>
-    <details>
-      <summary>Is it free?</summary>
-      <p>The code is MIT licensed, and both the player and the library are free to use, including in commercial games. ROMs and extracted game music are not distributed: you supply your own cartridge.</p>
-    </details>
-    <details>
-      <summary>Can I use the library in my own game?</summary>
-      <p>Yes. <code>Wagenheimer.MsxAudio</code> is engine-agnostic and targets .NET 10; <code>Wagenheimer.MsxAudio.MonoGame</code> adds a streaming player and a host that keeps library, engine and player in sync.</p>
-    </details>
+  <section class="section" id="download">
+    <div class="wrap">
+      <h2>Download</h2>
+      <p class="section-intro"><strong>MSXScope v1.3.0</strong> is self-contained: unpack it and run, no .NET install needed.</p>
+      <div class="downloads">
+        <a class="dl" href="https://github.com/wagenheimer/MsxAudio/releases/latest"><b>Windows</b><span>x64 &middot; arm64 &middot; .zip</span></a>
+        <a class="dl" href="https://github.com/wagenheimer/MsxAudio/releases/latest"><b>Linux</b><span>x64 &middot; arm64 &middot; .tar.gz</span></a>
+        <a class="dl" href="https://github.com/wagenheimer/MsxAudio/releases/latest"><b>macOS</b><span>Intel &middot; Apple silicon &middot; .tar.gz</span></a>
+      </div>
+      <p class="soft small">macOS may ask to confirm the first launch because the app is not code-signed. The <code>profiles/</code> folder with ready-made extraction profiles travels with the player.</p>
+    </div>
+  </section>
+
+  <section class="section" id="memories">
+    <div class="wrap">
+      <div class="note">
+        <h2 class="h2">Which Konami tune do you still hum?</h2>
+        <p>Tell me the song that lives in your head rent-free, and the game it came from. Bonus points if you can hum the SCC part.</p>
+        <p class="actions"><a class="act" href="https://github.com/wagenheimer/kings-valley-2/discussions">Share a memory</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="faq">
+    <div class="wrap">
+      <h2>Frequently asked questions</h2>
+      <div class="faq">
+        <details>
+          <summary>What is MSXScope?</summary>
+          <p>MSXScope is the desktop player that ships with the MsxAudio repository. It plays VGM files and <code>.msxaudio</code> packages, shows every PSG and SCC channel in real time, and extracts the soundtrack of an MSX cartridge into VGM files you keep.</p>
+        </details>
+        <details>
+          <summary>Can I play MSX music without the original hardware?</summary>
+          <p>Yes. MSXScope renders the PSG and the SCC in software at 4-8x oversampling, so a VGM or an extracted pack sounds like the chip without an MSX, an emulator or a capture card.</p>
+        </details>
+        <details>
+          <summary>How do I extract music from an MSX ROM?</summary>
+          <p>Open the extraction assistant, choose the cartridge, let it recognise the game and press the button. It can drive openMSX, which it downloads and installs for you, or use the built-in extractor. Every song is written as a VGM and collected into a <code>.msxaudio</code> package.</p>
+        </details>
+        <details>
+          <summary>Does it support Konami SCC games?</summary>
+          <p>Yes. The SCC (K051649) is emulated with the MAME/libvgm core: five wavetable channels, key-on at <code>0x8F</code>, and channel 5 sharing the wave of channel 4.</p>
+        </details>
+        <details>
+          <summary>Can I export the music to MP3 or MIDI?</summary>
+          <p>Yes. Export the current song or a whole list to WAV, MP3 and MIDI, with loops repeated, a fade-out and loudness normalised to -14 LUFS. The MIDI carries the detected tempo, notes on a 16th grid, arpeggios as held chords and vibrato as pitch bend.</p>
+        </details>
+        <details>
+          <summary>Do I need openMSX?</summary>
+          <p>No. openMSX is the reference path and improves recognition for some cartridges, but the built-in extractor works on its own. When openMSX is used, the player fetches it from the project's own releases.</p>
+        </details>
+        <details>
+          <summary>Is it free?</summary>
+          <p>The code is MIT licensed, and both the player and the library are free to use, including in commercial games. ROMs and extracted game music are not distributed: you supply your own cartridge.</p>
+        </details>
+        <details>
+          <summary>Can I use the library in my own game?</summary>
+          <p>Yes. <code>Wagenheimer.MsxAudio</code> is engine-agnostic and targets .NET 10; <code>Wagenheimer.MsxAudio.MonoGame</code> adds a streaming player and a host that keeps library, engine and player in sync.</p>
+        </details>
+      </div>
+    </div>
   </section>
 </main>
 
-<footer class="site-footer">
+<footer class="foot">
   <div class="wrap">
-    <p><strong>MSXScope</strong> &middot; MSX audio emulation, playback and extraction for .NET.</p>
+    <p class="title">MSXScope</p>
+    <p class="soft">Part of <a href="https://msx.wagenheimer.com/">Cezar's MSX workshop</a>, made with a lot of love by Cezar Wagenheimer.</p>
     <ul>
-      <li><a href="https://msx.wagenheimer.com/">All projects</a></li>
       <li><a href="https://github.com/wagenheimer/MsxAudio">Source</a></li>
       <li><a href="https://github.com/wagenheimer/MsxAudio/releases">Releases</a></li>
       <li><a href="https://www.nuget.org/packages/Wagenheimer.MsxAudio">NuGet</a></li>
       <li><a href="https://github.com/wagenheimer/MsxAudio/blob/main/LICENSE">MIT license</a></li>
-      <li><a href="https://github.com/wagenheimer/KingsValley2">King's Valley 2 remake</a></li>
+      <li><a href="https://msx.wagenheimer.com/kings-valley-2/">King's Valley II remake</a></li>
+      <li><a href="pt/" hreflang="pt-BR">Em português</a></li>
     </ul>
-    <p class="muted">MSX game music belongs to its authors. No ROMs or extracted data are distributed.</p>
+    <p class="legal">MSX game music belongs to its authors. No ROMs or extracted data are distributed.</p>
   </div>
 </footer>
 

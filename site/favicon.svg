@@ -1,11 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="12" fill="#0c0e11"/>
-  <g fill="none" stroke="#f2b544" stroke-width="4" stroke-linecap="round">
-    <path d="M12 32v0"/>
-    <path d="M20 22v20"/>
-    <path d="M28 14v36"/>
-    <path d="M36 24v16"/>
-    <path d="M44 18v28"/>
-    <path d="M52 28v8"/>
-  </g>
+  <rect width="64" height="64" fill="#5955e0"/>
+  <rect x="6" y="14" width="52" height="38" fill="#24242a"/>
+  <rect x="6" y="14" width="52" height="7" fill="#34343c"/>
+  <rect x="25" y="14" width="14" height="3" fill="#5955e0"/>
+  <rect x="11" y="24" width="42" height="24" fill="#f6f5f0"/>
+  <rect x="11" y="24" width="42" height="6" fill="#e6ce80"/>
+  <rect x="11" y="42" width="42" height="6" fill="#c43c37"/>
 </svg>
