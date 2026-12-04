@@ -6,6 +6,17 @@ All notable changes to this package are documented here. The format follows
 
 ## [Unreleased]
 
+## [1.3.1] - 2026-12-04
+
+### Added
+- The two libraries are published to nuget.org as `Wagenheimer.MsxAudio` and `Wagenheimer.MsxAudio.MonoGame`,
+  from each release tag through trusted publishing.
+- The King's Valley I profile now carries `gameId`, `variant`, `profileId` and `profileVersion`, so its
+  extractions land in the canonical `MSXMusic/kings-valley-1/...` folder like King's Valley II.
+
+### Changed
+- README in Portuguese, contributing guide and issue forms; the README links the MsxGraphics sister library.
+
 ## [1.3.0] - 2026-11-26
 
 ### Added

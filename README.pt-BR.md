@@ -52,7 +52,14 @@ openMSX para você. **Nenhuma ROM nem música extraída é distribuída:** você
 
 ## Usar a biblioteca
 
-Ainda não está no NuGet. Use como submódulo Git, como fazem os dois King's Valley:
+Os dois pacotes estão no NuGet:
+
+```bash
+dotnet add package Wagenheimer.MsxAudio            # o núcleo, em C# puro
+dotnet add package Wagenheimer.MsxAudio.MonoGame  # a ponte opcional para MonoGame
+```
+
+Se preferir o código-fonte, use como submódulo Git, como fazem os dois King's Valley:
 
 ```bash
 git submodule add https://github.com/wagenheimer/MsxAudio.git lib/MsxAudio

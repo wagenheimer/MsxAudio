@@ -32,9 +32,6 @@ dotnet add package Wagenheimer.MsxAudio            # engine-agnostic core (pure 
 dotnet add package Wagenheimer.MsxAudio.MonoGame  # optional MonoGame bridge
 ```
 
-> The NuGet packages ship from the next release tag. Until they appear on nuget.org, add the repository as a Git
-> submodule and reference `src/Wagenheimer.MsxAudio` directly, as both King's Valley games do.
-
 <p align="center"><img src="docs/media/visualizer.gif" alt="MSXScope playing music extracted from a King's Valley cartridge" width="900"></p>
 
 <p align="center">
@@ -750,7 +747,7 @@ docs/                                 EXTRACTION.md (deep dive), screenshots
 
 ## Versioning
 
-The library follows [Semantic Versioning](https://semver.org/) (`Wagenheimer.MsxAudio` is at 1.3.0) and the changelog is in
+The library follows [Semantic Versioning](https://semver.org/) (`Wagenheimer.MsxAudio` is at 1.3.1) and the changelog is in
 [CHANGELOG.md](CHANGELOG.md). **MSXScope** takes its version from the git tag through
 [MinVer](https://github.com/adamralph/minver):
 
