@@ -60,7 +60,7 @@ nav a:hover { color: var(--amber-soft); text-decoration: none; }
   text-transform: uppercase; color: var(--teal); margin: 0 0 1rem;
 }
 h1 {
-  font-size: clamp(2.1rem, 5.2vw, 3.6rem);
+  font-size: clamp(2.5rem, 6.2vw, 4.3rem);
   line-height: 1.08; margin: 0 0 1.2rem; letter-spacing: -.02em;
   background: linear-gradient(180deg, #fff 10%, var(--amber) 90%);
   -webkit-background-clip: text; background-clip: text; color: transparent;
@@ -103,7 +103,7 @@ figcaption { color: var(--muted); font-size: .88rem; margin-top: .6rem; text-ali
   padding: 2.8rem 2.2rem;
   margin-block: 1.6rem;
 }
-.section h2 { font-size: clamp(1.6rem, 3.4vw, 2.2rem); margin: 0 0 .8rem; letter-spacing: -.01em; }
+.section h2 { font-size: clamp(1.75rem, 3.6vw, 2.5rem); margin: 0 0 .8rem; letter-spacing: -.01em; }
 .section-lede { color: #c3cbd3; max-width: 44rem; margin: 0 0 2rem; }
 
 .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.6rem; }
@@ -114,7 +114,7 @@ figcaption { color: var(--muted); font-size: .88rem; margin-top: .6rem; text-ali
   content: "0" counter(step); font-family: var(--mono); color: var(--teal); font-size: .85rem;
   display: block; margin-bottom: .4rem;
 }
-.steps h3 { margin: .2rem 0 .4rem; font-size: 1.05rem; }
+.steps h3 { margin: .2rem 0 .4rem; font-size: 1.2rem; }
 .steps p { color: var(--muted); font-size: .92rem; margin: 0 0 1rem; }
 .steps img { display: block; width: 100%; height: auto; margin-top: .3rem; border: 1px solid var(--line); border-radius: .45rem; }
 
@@ -186,7 +186,7 @@ details p { color: #c3cbd3; margin: .7rem 0 0; }
 .extract-steps li:nth-child(even) .step-text { order: 2; }
 .extract-steps li:nth-child(even) img { order: 1; }
 .step-num { font-family: var(--mono); color: var(--teal); font-size: .85rem; letter-spacing: .12em; }
-.extract-steps h3 { margin: .25rem 0 .5rem; font-size: 1.1rem; }
+.extract-steps h3 { margin: .25rem 0 .5rem; font-size: 1.2rem; }
 .extract-steps p { margin: 0; color: #c3cbd3; }
 .extract-steps img { width: 100%; height: auto; display: block; border: 1px solid var(--line); border-radius: .5rem; }
 
