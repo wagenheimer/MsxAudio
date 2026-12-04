@@ -333,10 +333,12 @@ pre {
 .brand-cart--kv1::after { border-top-color: var(--green); }
 .brand-cart--scope::after { border-top-color: var(--cyan); }
 .cart.hero-cart .sub { margin-top: .45rem; }
-.hero-cart .label-art img { width: auto; max-width: 100%; max-height: min(72vh, 640px); margin-inline: auto; }
-body.p-kv1 { --band: var(--green); }
-body.p-kv2 { --band: var(--yellow); }
-body.p-scope { --band: var(--cyan); }
+.hero-cart .label-art { --art-gap: clamp(1rem, 3vw, 2rem); --art-pad: 8px; width: min(100% - 2 * var(--art-gap), var(--hero-ar, 100) * min(72vh, 640px) + 2 * var(--art-pad)); margin-inline: auto; }
+.hero-cart .label-art img { width: 100%; height: auto; }
+@media (max-width: 560px) { .hero-cart .label-art { --art-gap: .5rem; --art-pad: 4px; } }
+body.p-kv1 { --band: var(--green); --hero-ar: calc(512 / 424); }
+body.p-kv2 { --band: var(--yellow); --hero-ar: calc(1560 / 686); }
+body.p-scope { --band: var(--cyan); --hero-ar: calc(640 / 360); }
 .split .spec > div { grid-template-columns: 8.5rem 1fr; gap: .25rem 1.25rem; }
 @media (max-width: 560px) {
   .cart.hero-cart .label-title { font-size: 2.6rem; padding-top: .9rem; }
