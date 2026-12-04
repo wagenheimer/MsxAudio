@@ -7,6 +7,11 @@ on:
     branches: [main]
     tags: ['v*']
   workflow_dispatch:
+    inputs:
+      nuget_tag:
+        description: 'Publish the NuGet packages for this existing tag (e.g. v1.3.1)'
+        required: false
+        default: ''
 
 permissions:
   contents: write
@@ -100,7 +105,8 @@ jobs:
     # Packs the two libraries on v* tags, versioned from the tag, and publishes them to nuget.org
     # through trusted publishing (OIDC, no stored API key). The nuget.org policy names this file,
     # release.yml. Without the NUGET_USER secret the packages are only attached to the run.
-    if: startsWith(github.ref, 'refs/tags/v')
+    # A manual run with nuget_tag publishes an existing tag again (for example after a failed push).
+    if: startsWith(github.ref, 'refs/tags/v') || inputs.nuget_tag != ''
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -108,16 +114,23 @@ jobs:
 
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.nuget_tag || github.ref }}
 
       - uses: actions/setup-dotnet@v4
         with:
           dotnet-version: '10.0.x'
 
+      # Build first, then pack without building: with GeneratePackageOnBuild on, a plain
+      # dotnet pack on SDK 11 fails with NU5026 (the dll is not on disk yet).
       - name: Pack
+        env:
+          TAG: ${{ inputs.nuget_tag || github.ref_name }}
         run: |
-          version="${GITHUB_REF_NAME#v}"
-          dotnet pack src/Wagenheimer.MsxAudio/Wagenheimer.MsxAudio.csproj -c Release -o nupkg -p:Version="$version"
-          dotnet pack src/Wagenheimer.MsxAudio.MonoGame/Wagenheimer.MsxAudio.MonoGame.csproj -c Release -o nupkg -p:Version="$version"
+          version="${TAG#v}"
+          dotnet build src/Wagenheimer.MsxAudio.MonoGame/Wagenheimer.MsxAudio.MonoGame.csproj -c Release -p:Version="$version" -p:GeneratePackageOnBuild=false
+          dotnet pack src/Wagenheimer.MsxAudio/Wagenheimer.MsxAudio.csproj -c Release --no-build -o nupkg -p:Version="$version"
+          dotnet pack src/Wagenheimer.MsxAudio.MonoGame/Wagenheimer.MsxAudio.MonoGame.csproj -c Release --no-build -o nupkg -p:Version="$version"
 
       - uses: actions/upload-artifact@v4
         with:
