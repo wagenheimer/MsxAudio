@@ -1,5 +1,7 @@
 # Wagenheimer.MsxAudio
 
+🇧🇷 [Leia em português](README.pt-BR.md)
+
 <img src="docs/media/icon.png" alt="MSXScope" width="112" align="right">
 
 **MSX audio for .NET, and a desktop MSX music player.** Emulation of the two chips of the MSX (the
@@ -29,6 +31,9 @@ on the window and let it find every song.
 dotnet add package Wagenheimer.MsxAudio            # engine-agnostic core (pure C#)
 dotnet add package Wagenheimer.MsxAudio.MonoGame  # optional MonoGame bridge
 ```
+
+> The NuGet packages ship from the next release tag. Until they appear on nuget.org, add the repository as a Git
+> submodule and reference `src/Wagenheimer.MsxAudio` directly, as both King's Valley games do.
 
 <p align="center"><img src="docs/media/visualizer.gif" alt="MSXScope playing music extracted from a King's Valley cartridge" width="900"></p>
 

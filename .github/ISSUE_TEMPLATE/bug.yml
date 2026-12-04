@@ -1,0 +1,35 @@
+name: Bug report / Relato de bug
+description: Something does not work as expected. / Algo não funciona como deveria.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Never attach a ROM, a disk image or extracted content.** Give the SHA-1 instead.
+        **Nunca anexe ROM, imagem de disco ou conteúdo extraído.** Informe o SHA-1.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened? / O que aconteceu?
+      description: Steps, what you expected and what you saw. / Passos, o esperado e o que você viu.
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version or commit / Versão ou commit
+      placeholder: v1.0.0 or abc1234
+    validations:
+      required: true
+  - type: dropdown
+    id: os
+    attributes:
+      label: Operating system / Sistema operacional
+      options: [Windows, Linux, macOS (Intel), macOS (Apple silicon), Other / Outro]
+    validations:
+      required: true
+  - type: input
+    id: rom
+    attributes:
+      label: ROM SHA-1 (if relevant) / SHA-1 da ROM (se for o caso)
+      placeholder: 40 hexadecimal characters / 40 caracteres hexadecimais

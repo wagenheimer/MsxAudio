@@ -1,0 +1,28 @@
+name: ROM not recognized / ROM não reconhecida
+description: Your cartridge or disk image is rejected or only partly extracted. / Sua imagem é recusada ou extraída pela metade.
+labels: [rom-support]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Only hashes and sizes, please: **never the ROM itself**. / Só hash e tamanho: **nunca a ROM**.
+  - type: input
+    id: sha1
+    attributes:
+      label: SHA-1
+    validations:
+      required: true
+  - type: input
+    id: size
+    attributes:
+      label: Size in bytes / Tamanho em bytes
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Name or origin (e.g. GoodMSX, translation, dump) / Nome ou origem
+  - type: textarea
+    id: result
+    attributes:
+      label: What the setup or the report said / O que o setup ou o relatório disse
