@@ -6,6 +6,11 @@ All notable changes to this package are documented here. The format follows
 
 ## [Unreleased]
 
+## [1.3.2] - 2026-12-04
+
+### Fixed
+- `Wagenheimer.MsxAudio.MonoGame` now ships the README, so its nuget.org page is no longer empty.
+
 ## [1.3.1] - 2026-12-04
 
 ### Added
