@@ -206,7 +206,9 @@ Espectro para ver o que o chip está entregando em tempo real, piano roll para v
 
 ![Piano roll](https://raw.githubusercontent.com/wagenheimer/MsxAudio/main/docs/media/gif-kv1-roll.gif)
 
-Um vídeo de 69 segundos passa pelo player inteiro: King's Valley I e II, as demos, espectro, piano roll e piano. [msxscope-demo.mp4](https://raw.githubusercontent.com/wagenheimer/MsxAudio/main/docs/media/msxscope-demo.mp4).
+<p><strong>Vídeo:</strong> 69 segundos no player: King's Valley I e II, as demos, espectro, piano roll e piano.</p>
+
+<video controls preload="metadata" playsinline style="width:100%;border-radius:8px" src="https://msx.wagenheimer.com/MsxAudio/media/msxscope-demo.mp4"></video>
 
 ### Controle por canal
 
