@@ -215,6 +215,8 @@ jobs:
               --token "$GH_TOKEN" \
               --channel "$channel" \
               --outputDir "$dir" \
+              --tag "v${VERSION}" \
+              --releaseName "MSXScope v${VERSION}" \
               --merge --publish
           done
 
