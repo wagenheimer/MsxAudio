@@ -206,9 +206,9 @@ Espectro para ver o que o chip está entregando em tempo real, piano roll para v
 
 ![Piano roll](https://raw.githubusercontent.com/wagenheimer/MsxAudio/main/docs/media/gif-kv1-roll.gif)
 
-<p><strong>Vídeo:</strong> 69 segundos no player: King's Valley I e II, as demos, espectro, piano roll e piano.</p>
+<p><strong>Vídeo:</strong> 69 segundos no player: King's Valley I e II, as demos, espectro, piano roll e piano. Também está no <a href="https://www.youtube.com/watch?v=zmDq3JBtpCM">YouTube</a>.</p>
 
-<video controls preload="metadata" playsinline style="width:100%;border-radius:8px" src="https://msx.wagenheimer.com/MsxAudio/media/msxscope-demo.mp4"></video>
+<div class="video-responsive"><iframe src="https://www.youtube.com/embed/zmDq3JBtpCM" title="MSXScope - the MSX sound, Konami's SCC chip and a self-updating player" frameborder="0" allowfullscreen></iframe></div>
 
 ### Controle por canal
 

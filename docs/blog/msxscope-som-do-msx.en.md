@@ -206,9 +206,9 @@ Spectrum to see what the chip is delivering in real time, piano roll to see each
 
 ![Piano roll](https://raw.githubusercontent.com/wagenheimer/MsxAudio/main/docs/media/gif-kv1-roll.gif)
 
-<p><strong>Video:</strong> 69 seconds in the player: King's Valley I and II, the demos, spectrum, piano roll and piano.</p>
+<p><strong>Video:</strong> 69 seconds in the player: King's Valley I and II, the demos, spectrum, piano roll and piano. Also on <a href="https://www.youtube.com/watch?v=zmDq3JBtpCM">YouTube</a>.</p>
 
-<video controls preload="metadata" playsinline style="width:100%;border-radius:8px" src="https://msx.wagenheimer.com/MsxAudio/media/msxscope-demo.mp4"></video>
+<div class="video-responsive"><iframe src="https://www.youtube.com/embed/zmDq3JBtpCM" title="MSXScope - the MSX sound, Konami's SCC chip and a self-updating player" frameborder="0" allowfullscreen></iframe></div>
 
 ### Per-channel control
 
