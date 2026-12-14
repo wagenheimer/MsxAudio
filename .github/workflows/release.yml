@@ -215,8 +215,8 @@ jobs:
               --token "$GH_TOKEN" \
               --channel "$channel" \
               --outputDir "$dir" \
-              --tag "v${VERSION}" \
-              --releaseName "MSXScope v${VERSION}" \
+              --tag "$GITHUB_REF_NAME" \
+              --releaseName "MSXScope $GITHUB_REF_NAME" \
               --merge --publish
           done
 
