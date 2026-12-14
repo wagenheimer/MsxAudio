@@ -36,7 +36,7 @@ channelC.SetTonePeriod(PeriodFor(Note.E5));   // 659 Hz
 
 Três vozes não dão para melodia, contracanto, baixo e acorde ao mesmo tempo. A Konami resolveu colocando mais um chip dentro do cartucho.
 
-<div class="blog-callout info"><h4>Curiosidade</h4>
+<div class="blog-callout info"><h4>Tabela de volume do AY</h4>
   <p>O YM2149 tem uma tabela de volume medida no chip real, com 16 níveis não lineares. É por isso que volume "8" não soa como metade de "15", e por isso emulador com tabela linear soa errado.</p></div>
 
 ---
@@ -92,7 +92,7 @@ O eco é o truque mais interessante. Sem delay no hardware, os compositores da K
 
 ## King's Valley: as duas trilhas que me fizeram escrever tudo isso
 
-Preciso ser honesto sobre o motivo deste projeto. O MSXScope existe porque eu queria ouvir **a trilha do King's Valley II** sem depender de emulador aberto, com as cinco vozes do SCC no lugar e com a possibilidade de exportar. Depois de conseguir, quis a do primeiro também.
+O MSXScope existe porque eu queria ouvir **a trilha do King's Valley II** sem depender de emulador aberto, com as cinco vozes do SCC no lugar e com a possibilidade de exportar. Depois de conseguir, quis a do primeiro também.
 
 ### King's Valley (1985)
 
@@ -114,7 +114,7 @@ O detalhe que mais gosto é que o loop é curto. A faixa principal tem uns oito 
 
 Refazer o primeiro em MSX1 e o segundo em MSX2 é uma forma de estudar os dois extremos do áudio do MSX: o PSG obrigando o compositor a escolher, e o SCC dando espaço para tudo. O player nasceu para inspecionar esse material; os remakes nasceram porque, depois de extrair tudo, a música pedia para ser jogada de novo.
 
-<div class="blog-callout info"><h4>Curiosidade</h4>
+<div class="blog-callout info"><h4>De onde vem o nome</h4>
   <p>O nome "King's Valley" vem da pirâmide do jogo, não de um lugar real. A Konami lançou o primeiro em 1985 e o segundo em 1988, e o segundo foi um dos últimos títulos MSX2 da empresa com SCC.</p></div>
 
 ---
@@ -136,7 +136,7 @@ O SCC também saiu da Konami: a Compile usou o chip em *Aleste 2*, entre outros.
 
 ---
 
-## Curiosidades que sobraram
+## Outros detalhes da época
 
 - O SCC foi apresentado como "Sound Creative Chip" nos catálogos da Konami, e os cartuchos que o traziam estampavam o nome no rótulo. Era marketing, mas era verdade: o chip era o argumento de venda do cartucho.
 - Antes do SCC existia o **MSX-Music** (YM2413, FM), opcional e caro, vendido como módulo. O SCC vinha dentro do cartucho e funcionava em qualquer MSX, sem instalar nada.
@@ -196,7 +196,7 @@ Cada extração vira um pacote **`.msxaudio`**: um ZIP com manifesto (jogo, vers
 
 ### Biblioteca compartilhada
 
-A pasta `MSXMusic` (em `Música`, no perfil do usuário) é lida por todos os meus jogos e pelo player. Pacotes aparecem agrupados por jogo e variante, com contagem de músicas e efeitos. Você filtra por ALL / MUSIC / SFX, dobra e expande packs, renomeia faixas, apaga um efeito de um pacote (o arquivo é reescrito) e arrasta uma pasta para a janela para abrir.
+A pasta `MSXMusic` (em `Música`, no perfil do usuário) é lida por todos os meus jogos e pelo player. Pacotes aparecem agrupados por jogo e variante, com contagem de músicas e efeitos. Dá para filtrar por ALL / MUSIC / SFX, dobrar e expandir packs, renomear faixas, apagar um efeito de um pacote (o arquivo é reescrito) e arrastar uma pasta para a janela.
 
 Quem guarda música fora dali, como o King's Valley 1 no cache próprio do jogo em `%LOCALAPPDATA%\KingsValley1`, entra pelo botão FOLDERS (tecla **F6**): a pasta é varrida em toda abertura, e o player mantém só a geração mais recente de cada jogo, para a lista não multiplicar.
 
@@ -206,7 +206,7 @@ Espectro para ver o que o chip está entregando em tempo real, piano roll para v
 
 ![Piano roll](https://raw.githubusercontent.com/wagenheimer/MsxAudio/main/docs/media/gif-kv1-roll.gif)
 
-Um vídeo de 69 segundos passa pelo player inteiro — King's Valley I e II, as demos, espectro, piano roll e piano: [msxscope-demo.mp4](https://raw.githubusercontent.com/wagenheimer/MsxAudio/main/docs/media/msxscope-demo.mp4).
+Um vídeo de 69 segundos passa pelo player inteiro: King's Valley I e II, as demos, espectro, piano roll e piano. [msxscope-demo.mp4](https://raw.githubusercontent.com/wagenheimer/MsxAudio/main/docs/media/msxscope-demo.mp4).
 
 ### Controle por canal
 

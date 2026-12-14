@@ -36,7 +36,7 @@ channelC.SetTonePeriod(PeriodFor(Note.E5));   // 659 Hz
 
 Three voices cannot carry melody, counter-melody, bass and chord at once. Konami solved it by putting another chip inside the cartridge.
 
-<div class="blog-callout info"><h4>Curiosity</h4>
+<div class="blog-callout info"><h4>The YM2149 volume table</h4>
   <p>The YM2149 has a volume table measured on the real chip, with 16 non-linear levels. Volume "8" is not half of "15", and that is why emulators with a linear table sound wrong.</p></div>
 
 ---
@@ -92,7 +92,7 @@ Echo is the most interesting trick. With no delay in hardware, Konami's composer
 
 ## King's Valley: the two soundtracks that made me write all of this
 
-I should be honest about why this project exists. MSXScope exists because I wanted to hear **King's Valley II** without an emulator window open, with all five SCC voices in place and with the option to export it. Once I could, I wanted the first one too.
+MSXScope exists because I wanted to hear **King's Valley II** without an emulator window open, with all five SCC voices in place and with the option to export it. Once I could, I wanted the first one too.
 
 ### King's Valley (1985)
 
@@ -114,7 +114,7 @@ What I like most is that the loop is short. The main track loops in about eight 
 
 Recreating the first on MSX1 and the second on MSX2 is a way to study the two extremes of MSX audio: the PSG forcing the composer to choose, and the SCC giving room for everything. The player was born to inspect that material; the remakes were born because, after extracting all of it, the music asked to be played again.
 
-<div class="blog-callout info"><h4>Curiosity</h4>
+<div class="blog-callout info"><h4>Where the name comes from</h4>
   <p>The name "King's Valley" comes from the game's pyramid, not from a real place. Konami released the first in 1985 and the second in 1988, and the second was one of the company's last MSX2 titles with the SCC.</p></div>
 
 ---
@@ -136,7 +136,7 @@ The SCC also left Konami: Compile used it in *Aleste 2*, among others.
 
 ---
 
-## Other curiosities
+## Other details from that era
 
 - The SCC was marketed as "Sound Creative Chip" in Konami catalogues, and cartridges carrying it printed the name on the label. It was marketing, but it was true: the chip was the selling point.
 - Before the SCC there was **MSX-Music** (YM2413, FM), optional and expensive, sold as a module. The SCC came inside the cartridge and worked on any MSX.
