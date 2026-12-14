@@ -1,18 +1,18 @@
 # Posts para redes sociais — MSXScope
 
-Use only after the blog post is live at https://wagenheimer.com/blog/msxscope-som-do-msx
+Use only after the blog post is live at https://wagenheimer.com/blog/the-msx-sound-konami-scc-chip-and-the-msxscope
 
 ## X / Twitter (single post, 279 chars)
 
 O som do MSX por dentro: o chip SCC da Konami, quem compôs (Kinuyo Yamashita, Tsuyoshi Sekito), por que King's Valley II soa como banda — e o MSXScope, agora com instalador e atualização automática.
 
-https://wagenheimer.com/blog/msxscope-som-do-msx
+https://wagenheimer.com/blog/the-msx-sound-konami-scc-chip-and-the-msxscope
 
 ## X / Twitter (thread, se preferir 3 posts)
 
 1/3
 O som do MSX não é nostalgia: é engenharia. Três quadradas do AY-3-8910 + cinco vozes wavetable do Konami SCC. Novo post técnico sobre como esses dois chips fabricam aquele som:
-https://wagenheimer.com/blog/msxscope-som-do-msx
+https://wagenheimer.com/blog/the-msx-sound-konami-scc-chip-and-the-msxscope
 
 2/3
 O SCC foi concebido por Kazuhiko "Piston" Uehara e feito com a Toshiba. 32 amostras por canal, sem ruído e sem envelope — o eco de Space Manbow foi montado nota a nota. Créditos: Kinuyo Yamashita, Tsuyoshi Sekito, Yuji Takenouchi, Masahiro Ikariko.
@@ -37,7 +37,7 @@ O post cobre:
 
 O player agora tem instalador com atualização automática (delta de ~120 KB por versão, winget e AppImage no Linux) e é a base de áudio dos meus remakes de King's Valley I, King's Valley II, Antarctic Adventure e Penguin Adventure.
 
-Texto completo: https://wagenheimer.com/blog/msxscope-som-do-msx
+Texto completo: https://wagenheimer.com/blog/the-msx-sound-konami-scc-chip-and-the-msxscope
 Código (MIT): https://github.com/wagenheimer/MsxAudio
 
 #MSX #RetroComputing #GameAudio #Chiptune #dotnet #MonoGame
