@@ -4,6 +4,7 @@
     <Project Path="src/Wagenheimer.MsxAudio.MonoGame/Wagenheimer.MsxAudio.MonoGame.csproj" />
   </Folder>
   <Folder Name="/tools/">
+    <Project Path="tools/DemoSongs/DemoSongs.csproj" />
     <Project Path="tools/MsxAudioTool/MsxAudioTool.csproj" />
     <Project Path="tools/MSXScope/MSXScope.csproj" />
   </Folder>

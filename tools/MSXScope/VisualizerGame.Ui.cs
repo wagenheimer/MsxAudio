@@ -564,6 +564,7 @@ public sealed partial class VisualizerGame : Game
             ", AND .         PREVIOUS / NEXT SONG",
             "R              RESTART",
             "H              THIS HELP",
+            "U              CHECK FOR UPDATES (INSTALLS AND RESTARTS)",
             "ESC            CLOSE DIALOG / QUIT",
             "",
             "FOOTER: PREV / PLAY-PAUSE / NEXT / LOOP / VOLUME / PSG-SCC",

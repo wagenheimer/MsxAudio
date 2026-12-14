@@ -34,6 +34,9 @@ _export/
 !docs/**/*.wav
 *.vgm
 !tests/**/*.vgm
+!samples/**/*.vgm
+dist/
+Releases/
 
 # Git Bash crash dumps
 *.stackdump

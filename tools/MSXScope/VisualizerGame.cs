@@ -122,6 +122,7 @@ public sealed partial class VisualizerGame : Game
     };
     private string _status = string.Empty;
     private float _statusTimer;
+    private readonly Updater _updater = new();
 
     // Scaling of the 1280x720 canvas to the window.
     private float _scale = 1f;
@@ -304,6 +305,11 @@ public sealed partial class VisualizerGame : Game
         if (_startFile is not null && File.Exists(_startFile))
             LoadFile(_startFile);
 
+        // A quiet update check in the background; it never blocks the player and stays out of the way
+        // of recordings and screenshots (MSXAUDIO_NO_UPDATE=1 also disables it).
+        if (!_recording && !_shotPending)
+            _updater.Start();
+
         // Docs/CI: open a dialog at startup (input is ignored in screenshot runs).
         string? dialog = Environment.GetEnvironmentVariable("MSXAUDIO_DIALOG");
         if (!string.IsNullOrWhiteSpace(dialog))
@@ -388,6 +394,12 @@ public sealed partial class VisualizerGame : Game
         PollLibraryChanges();
         PollScan();
         PollExtraction();
+
+        if (_updater.Poll() is { Length: > 0 } updateMessage)
+        {
+            _status = updateMessage;
+            _statusTimer = 4f;
+        }
 
         if (_dialog != DialogKind.None)
             PollDialogScan();

@@ -1,0 +1,20 @@
+MSXScope demo songs — CC0 1.0 Universal (public domain dedication)
+=================================================================
+
+To the extent possible under law, Wagenheimer has waived all copyright and related or neighboring
+rights to the songs in this folder. You may copy, modify, distribute, remix and sell them, for any
+purpose, without asking permission and without giving credit.
+
+https://creativecommons.org/publicdomain/zero/1.0/
+
+Individual tracks
+-----------------
+01 - Scope Dreams.vgm      original composition for this player (PSG / AY-3-8910)
+02 - Sunrise Over SCC.vgm  original composition for this player (Konami SCC)
+03 - Cartridge Boogie.vgm  original composition for this player (PSG + SCC)
+04 - Ode to Joy.vgm        melody: Ludwig van Beethoven, 1824 — public domain. This arrangement: CC0.
+05 - Greensleeves.vgm      melody: traditional English, 16th century — public domain. This arrangement: CC0.
+
+The songs contain no material from any MSX game, cartridge or commercial recording: every note was
+written for these files with `tools/DemoSongs`, which turns a score into the register writes the
+chips receive.

@@ -85,6 +85,17 @@ public sealed partial class VisualizerGame : Game
         if (Pressed(Keys.H))
             _showHelp = !_showHelp;
 
+        if (Pressed(Keys.U))
+        {
+            string message = _updater.PressedMessage();
+            if (!_updater.Apply())
+            {
+                _updater.Start();
+                _status = message;
+                _statusTimer = 3f;
+            }
+        }
+
         if (Pressed(Keys.Tab))
             CycleView();
 

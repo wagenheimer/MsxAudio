@@ -16,12 +16,15 @@
   <ItemGroup>
     <None Update="icon.png" CopyToOutputDirectory="PreserveNewest" />
     <None Include="..\..\profiles\*.json" Link="profiles\%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+    <!-- The songs that ship with the player (see tools/DemoSongs). -->
+    <EmbeddedResource Include="..\..\samples\demo\*.vgm" LogicalName="MsxAudio.Demo.%(Filename)%(Extension)" />
   </ItemGroup>
 
   <ItemGroup>
     <PackageReference Include="MonoGame.Framework.DesktopGL" Version="3.8.*" />
     <PackageReference Include="MinVer" Version="6.0.0" PrivateAssets="all" />
     <PackageReference Include="NAudio.Lame" Version="2.1.0" />
+    <PackageReference Include="Velopack" Version="1.2.161" />
   </ItemGroup>
 
   <PropertyGroup>

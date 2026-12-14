@@ -36,8 +36,19 @@ e todos os meus projetos MSX ficam em [msx.wagenheimer.com](https://msx.wagenhei
 
 O **MSXScope** sai para seis alvos, autocontido: Windows (x64, arm64) em `.zip`, Linux (x64, arm64) e macOS
 (Intel, Apple Silicon) em `.tar.gz`, todos em [Releases](https://github.com/wagenheimer/MsxAudio/releases).
-Descompacte e rode `MSXScope`. No macOS, o sistema pode pedir confirmação na primeira vez, porque o app não é
-assinado.
+
+- **Windows (recomendado):** `MSXScope-win-Setup.exe` — instala por usuário (sem pedir administrador), cria o
+  atalho no menu Iniciar e **se atualiza sozinho**: o player procura versões novas em segundo plano e a tecla
+  **U** instala e reinicia (download delta, de poucas centenas de KB). Desinstalar em *Configurações › Aplicativos*.
+- **winget:** `winget install Wagenheimer.MSXScope` (e depois `winget upgrade Wagenheimer.MSXScope`).
+- **itch.io:** o mesmo instalador na [página do MSXScope](https://wagenheimer.itch.io/msxscope).
+- **Portáteis** (`.zip`, `.tar.gz`) não se atualizam sozinhos: troque a pasta para atualizar. No macOS, o sistema
+  pode pedir confirmação na primeira vez, porque o app não é assinado.
+- Na primeira abertura, cinco músicas de demonstração são copiadas para `MSXMusic/MSXScope Demo` (três originais
+  e dois arranjos de domínio público, em CC0 — veja [`samples/demo/LICENSE.txt`](samples/demo/LICENSE.txt)),
+  então sempre há algo para tocar.
+- Detalhes de instalação, atualização e desinstalação: [`docs/INSTALL.md`](docs/INSTALL.md); como uma versão é
+  publicada: [`docs/PUBLISHING.md`](docs/PUBLISHING.md).
 
 ## Tirar a música de um cartucho
 

@@ -1,7 +1,10 @@
 name: MSXScope builds
 
 # Every push to main produces downloadable binaries; a v* tag also publishes a GitHub Release
-# with the same archives. The version comes from the tag through MinVer (see the csproj).
+# with the same archives, the Velopack installers (which are also the auto-update feed) and,
+# when the credentials exist, the winget and itch.io submissions.
+#
+# The version comes from the tag through MinVer (see the csproj).
 on:
   push:
     branches: [main]
@@ -65,12 +68,92 @@ jobs:
           if-no-files-found: error
           retention-days: 30
 
+  # Velopack packages: a real installer on Windows (Setup.exe, per-user, delta auto-updates) and a
+  # self-updating AppImage on Linux. The artifacts produced here are the update feed, so they are
+  # only built for tags: a feed with mixed versions would push half-finished builds to users.
+  installer:
+    name: installer ${{ matrix.channel }}-${{ matrix.rid }}
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: windows-latest
+            channel: win
+            rid: win-x64
+            exe: MSXScope.exe
+            icon: tools/MSXScope/icon.ico
+          - os: ubuntu-latest
+            channel: linux
+            rid: linux-x64
+            exe: MSXScope
+            icon: tools/MSXScope/icon.png
+
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+
+      - name: Version
+        shell: bash
+        run: echo "VERSION=${GITHUB_REF_NAME#v}" >> "$GITHUB_ENV"
+
+      - name: Publish (self-contained)
+        shell: bash
+        run: >
+          dotnet publish tools/MSXScope/MSXScope.csproj
+          -c Release -r ${{ matrix.rid }} --self-contained true
+          -p:DebugType=None -p:DebugSymbols=false
+          -o publish
+
+      - name: Install vpk
+        run: dotnet tool install --global vpk --version 1.2.161
+
+      - name: Fetch the previous release
+        shell: bash
+        # The first release has nothing to download, so a failure here is expected (and harmless:
+        # it only means this build ships without a delta package).
+        continue-on-error: true
+        run: >
+          vpk download github
+          --repoUrl "${{ github.server_url }}/${{ github.repository }}"
+          --token "${{ github.token }}"
+          --channel ${{ matrix.channel }}
+          --outputDir Releases
+
+      - name: Pack
+        shell: bash
+        run: >
+          vpk pack
+          --packId MSXScope
+          --packVersion "$VERSION"
+          --packDir publish
+          --mainExe ${{ matrix.exe }}
+          --packTitle MSXScope
+          --packAuthors Wagenheimer
+          --icon ${{ matrix.icon }}
+          --channel ${{ matrix.channel }}
+          --runtime ${{ matrix.rid }}
+          --noPortable
+          --outputDir Releases
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: vpk-${{ matrix.channel }}-${{ matrix.rid }}
+          path: Releases
+          if-no-files-found: error
+          retention-days: 30
+
   release:
     name: release
     if: startsWith(github.ref, 'refs/tags/v')
-    needs: publish
+    needs: [publish, installer]
     runs-on: ubuntu-latest
-
     steps:
       - uses: actions/checkout@v4
         with:
@@ -80,6 +163,7 @@ jobs:
       - uses: actions/download-artifact@v4
         with:
           path: dist
+          pattern: MSXScope-*
           merge-multiple: true
 
       - name: Create or update the GitHub Release
@@ -90,7 +174,6 @@ jobs:
           shopt -s nullglob
           files=(dist/*.zip dist/*.tar.gz)
           echo "Uploading: ${files[*]}"
-
           if gh release view "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
             gh release upload "$GITHUB_REF_NAME" "${files[@]}" --repo "$GITHUB_REPOSITORY" --clobber
           else
@@ -99,6 +182,83 @@ jobs:
               --title "MSXScope $GITHUB_REF_NAME" \
               --generate-notes
           fi
+
+      # Attach the Velopack feed (releases.<channel>.json + nupkg + Setup/AppImage) to the same
+      # release. Velopack merges into the release created above, so the tag, notes and the plain
+      # archives survive.
+      - uses: actions/download-artifact@v4
+        with:
+          path: vpk
+          pattern: vpk-*
+
+      - name: Install vpk
+        run: dotnet tool install --global vpk --version 1.2.161
+
+      - name: Upload the update feed
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          declare -A feeds=(
+            [win]="vpk/vpk-win-win-x64"
+            [linux]="vpk/vpk-linux-linux-x64"
+          )
+          for channel in "${!feeds[@]}"; do
+            dir="${feeds[$channel]}"
+            if [ ! -f "$dir/releases.$channel.json" ]; then
+              echo "no $channel feed in $dir"
+              continue
+            fi
+            echo "Uploading $channel from $dir"
+            vpk upload github \
+              --repoUrl "${{ github.server_url }}/${{ github.repository }}" \
+              --token "$GH_TOKEN" \
+              --channel "$channel" \
+              --outputDir "$dir" \
+              --merge --publish
+          done
+
+  # Opens (or updates) the pull request that adds this version to the winget-pkgs repository.
+  # Needs a classic PAT with public_repo on a fork of microsoft/winget-pkgs, stored as WINGET_TOKEN.
+  winget:
+    name: winget
+    if: startsWith(github.ref, 'refs/tags/v') && vars.WINGET_ENABLED == 'true'
+    needs: release
+    runs-on: ubuntu-latest
+    steps:
+      - uses: vedantmgoyal2009/winget-releaser@v2
+        with:
+          identifier: Wagenheimer.MSXScope
+          installers-regex: 'MSXScope-win-Setup\.exe$'
+          release-tag: ${{ github.ref_name }}
+          token: ${{ secrets.WINGET_TOKEN }}
+
+  # Publishes the Windows installer to itch.io (butler). Needs BUTLER_API_KEY and the itch target
+  # ("user/game"), e.g. Wagenheimer/msxscope, in the repository variables.
+  itch:
+    name: itch.io
+    if: startsWith(github.ref, 'refs/tags/v') && vars.ITCH_TARGET != ''
+    needs: release
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: dist
+          merge-multiple: true
+          pattern: vpk-win-*
+
+      - name: Push with butler
+        env:
+          BUTLER_API_KEY: ${{ secrets.BUTLER_API_KEY }}
+        run: |
+          set -euo pipefail
+          if [ -z "${BUTLER_API_KEY:-}" ]; then echo "BUTLER_API_KEY not set"; exit 0; fi
+          version="${GITHUB_REF_NAME#v}"
+          curl -sSL -o butler.zip https://broth.itch.ovh/butler/linux-amd64/LATEST/archive/default
+          unzip -q butler.zip
+          chmod +x butler
+          ./butler push dist/MSXScope-win-Setup.exe "${{ vars.ITCH_TARGET }}:windows" --userversion "$version"
 
   nuget:
     name: nuget
@@ -111,16 +271,13 @@ jobs:
     permissions:
       contents: read
       id-token: write
-
     steps:
       - uses: actions/checkout@v4
         with:
           ref: ${{ inputs.nuget_tag || github.ref }}
-
       - uses: actions/setup-dotnet@v4
         with:
           dotnet-version: '10.0.x'
-
       # Build first, then pack without building: with GeneratePackageOnBuild on, a plain
       # dotnet pack on SDK 11 fails with NU5026 (the dll is not on disk yet).
       - name: Pack
@@ -131,26 +288,22 @@ jobs:
           dotnet build src/Wagenheimer.MsxAudio.MonoGame/Wagenheimer.MsxAudio.MonoGame.csproj -c Release -p:Version="$version" -p:GeneratePackageOnBuild=false
           dotnet pack src/Wagenheimer.MsxAudio/Wagenheimer.MsxAudio.csproj -c Release --no-build -o nupkg -p:Version="$version"
           dotnet pack src/Wagenheimer.MsxAudio.MonoGame/Wagenheimer.MsxAudio.MonoGame.csproj -c Release --no-build -o nupkg -p:Version="$version"
-
       - uses: actions/upload-artifact@v4
         with:
           name: nuget-packages
           path: nupkg/*.nupkg
           if-no-files-found: error
-
       - name: Check for the nuget.org user
         id: gate
         env:
           NUGET_USER: ${{ secrets.NUGET_USER }}
         run: if [ -n "$NUGET_USER" ]; then echo "enabled=true" >> "$GITHUB_OUTPUT"; fi
-
       - name: NuGet login (OIDC)
         id: login
         if: steps.gate.outputs.enabled == 'true'
         uses: NuGet/login@v1
         with:
           user: ${{ secrets.NUGET_USER }}
-
       - name: Push to nuget.org
         if: steps.gate.outputs.enabled == 'true'
         run: dotnet nuget push "nupkg/*.nupkg" --api-key "${{ steps.login.outputs.NUGET_API_KEY }}" --source https://api.nuget.org/v3/index.json --skip-duplicate

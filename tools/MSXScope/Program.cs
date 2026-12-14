@@ -19,6 +19,8 @@ namespace Wagenheimer.MsxAudio.Scope;
 ///   --view name                 start view: spectrum | roll | piano (--roll is kept as an alias)
 ///   --recursive                 scan subfolders when a folder is given
 ///   --audio-only out.wav        render the audio only, without opening a window
+///   --update-check              check for a newer release and download it (exit 0 = update ready)
+///   --update-apply              same, and install it on exit
 ///   --version                   print the version and exit
 /// </code>
 /// With no positional argument it opens the shared <c>MSXMusic</c> folder (see
@@ -26,8 +28,12 @@ namespace Wagenheimer.MsxAudio.Scope;
 /// </summary>
 public static class Program
 {
-    public static void Main(string[] args)
+    public static int Main(string[] args)
     {
+        // Velopack runs the app with special arguments during install, update and uninstall. This
+        // call handles them and exits; it must be the first statement so no startup work runs twice.
+        Velopack.VelopackApp.Build().Run();
+
         string? file = null;
         string dir = MsxAudioPaths.EnsureHome();
         string? explicitFolder = null;
@@ -40,6 +46,8 @@ public static class Program
         int height = 0;
         string? view = null;
         bool? recursive = null;
+        bool checkUpdate = false;
+        bool applyUpdate = false;
 
         for (int i = 0; i < args.Length; i++)
         {
@@ -81,12 +89,21 @@ public static class Program
                     break;
                 case "--version":
                     Console.WriteLine($"MSXScope {AppVersion.Value}");
-                    return;
+                    return 0;
+                case "--update-check":
+                    checkUpdate = true;
+                    break;
+                case "--update-apply":
+                    checkUpdate = true;
+                    applyUpdate = true;
+                    break;
                 default:
                     if (File.Exists(arg))
                     {
-                        file = arg;
-                        dir = Path.GetDirectoryName(Path.GetFullPath(arg)) ?? dir;
+                        // Absolute from here on: the working directory moves to the song folder before
+                        // the window opens, and a relative path would resolve against it.
+                        file = Path.GetFullPath(arg);
+                        dir = Path.GetDirectoryName(file) ?? dir;
                     }
                     else if (Directory.Exists(arg))
                     {
@@ -100,6 +117,15 @@ public static class Program
 
         Console.WriteLine($"[MSXScope] file={file ?? "(none)"} dir={dir} record={record ?? (audioOnly is null ? "(live)" : "(audio only)")}");
 
+        // Headless maintenance modes never touch the library.
+        if (checkUpdate)
+            return RunUpdateCheck(applyUpdate);
+
+        // No explicit file or folder: unpack the demo songs into <MSXMusic>/MSXScope Demo so the
+        // first run has something to play instead of an empty playlist.
+        if (file is null && explicitFolder is null)
+            dir = DemoLibrary.EnsureInstalled(dir);
+
         // Resolve output paths before the working directory is switched to the song folder, so a
         // relative --record/--audio-only path lands where the command was run.
         if (!string.IsNullOrWhiteSpace(record))
@@ -112,12 +138,12 @@ public static class Program
             if (file is null)
             {
                 Console.WriteLine("[MSXScope] --audio-only needs a .vgm file");
-                return;
+                return 1;
             }
 
             RenderAudioOnly(file, audioOnly, seconds,
                 profileName is null ? AudioProfile.Stereo : AudioProfile.ByName(profileName));
-            return;
+            return 0;
         }
 
         Directory.SetCurrentDirectory(dir);
@@ -125,6 +151,53 @@ public static class Program
         using var game = new VisualizerGame(file, record, seconds, fps, width, height,
             profileName is null ? null : AudioProfile.ByName(profileName), view, explicitFolder, recursive);
         game.Run();
+        return 0;
+    }
+
+    /// <summary>
+    /// Headless update check (<c>--update-check</c>) and optional install (<c>--update-apply</c>), for
+    /// scripts, package managers and CI. Exit codes: 0 = updated or update ready, 1 = up to date or
+    /// failed, 2 = this copy was not installed by the Setup package.
+    /// </summary>
+    private static int RunUpdateCheck(bool apply)
+    {
+        var updater = new Updater();
+        Console.WriteLine($"[MSXScope] version {AppVersion.Value} (installed={updater.IsInstalled}, " +
+                          $"portable={updater.IsPortable})");
+
+        if (!updater.IsInstalled)
+        {
+            Console.WriteLine("[MSXScope] portable copy: install MSXScope with the Setup package to receive updates");
+            return 2;
+        }
+
+        updater.Start();
+        DateTime deadline = DateTime.UtcNow.AddMinutes(5);
+
+        while (DateTime.UtcNow < deadline)
+        {
+            if (updater.Poll() is { Length: > 0 } message)
+                Console.WriteLine("[MSXScope] " + message);
+
+            if (!updater.IsBusy)
+                break;
+
+            Thread.Sleep(250);
+        }
+
+        if (!updater.IsReady)
+        {
+            Console.WriteLine("[MSXScope] no update to install");
+            return 1;
+        }
+
+        if (apply && !updater.Apply(restart: false))
+        {
+            Console.WriteLine("[MSXScope] update could not be applied");
+            return 1;
+        }
+
+        return 0;
     }
 
     /// <summary>Renders the song to a WAV without creating a window (same chips and profile).</summary>

@@ -190,18 +190,29 @@ another backend (SDL, NAudio, a custom mixer, the visualizer...).
 
 **MSXScope** is built for six targets by GitHub Actions, self-contained (no .NET install needed):
 
-| OS | Architectures | Archive |
+| OS | Architectures | Package |
 | :--- | :--- | :--- |
-| Windows | x64, arm64 | `.zip` |
-| Linux | x64, arm64 | `.tar.gz` |
-| macOS | x64 (Intel), arm64 (Apple silicon) | `.tar.gz` |
+| Windows | x64 | **`MSXScope-win-Setup.exe`** — installer with background auto-update |
+| Windows | x64, arm64 | `.zip` (portable, no installer) |
+| Linux | x64 | **`MSXScope-linux-x64.AppImage`** — single file, self-updating |
+| Linux | x64, arm64 | `.tar.gz` (portable) |
+| macOS | x64 (Intel), arm64 (Apple silicon) | `.tar.gz` (portable) |
 
-- **Releases** (`v*` tags) attach all six archives: [github.com/wagenheimer/MsxAudio/releases](https://github.com/wagenheimer/MsxAudio/releases).
-- **Every push to `main`** publishes the same builds as workflow artifacts (30-day retention) in the
-  [MSXScope builds](https://github.com/wagenheimer/MsxAudio/actions/workflows/release.yml) tab.
-- Unpack and run `MSXScope` (on macOS/Linux the binary keeps the executable bit; macOS may ask to
-  confirm the first launch because the app is not code-signed).
+- **Releases** (`v*` tags) attach all of the above: [github.com/wagenheimer/MsxAudio/releases](https://github.com/wagenheimer/MsxAudio/releases).
+- **Windows installer** — per-user (no administrator prompt), adds a Start menu shortcut and keeps itself
+  up to date: the player checks the releases in the background and **U** installs the new version (delta
+  downloads of a few hundred KB) and restarts. Uninstall from *Settings › Apps*.
+- **winget** — `winget install Wagenheimer.MSXScope`, later `winget upgrade Wagenheimer.MSXScope`.
+- **itch.io** — the same installer on the [MSXScope project page](https://wagenheimer.itch.io/msxscope).
+- **Portable** builds (`.zip`, `.tar.gz`) never self-update; replace the folder to upgrade. The `.tar.gz`
+  builds keep the executable bit; macOS may ask to confirm the first launch because the app is not
+  code-signed.
 - The `profiles/` folder (ready-made extraction profiles) travels with the player.
+- Five demo songs are installed into `MSXMusic/MSXScope Demo` the first time the player opens, so there is
+  something to play right away (three originals and two public-domain arrangements, released under CC0 —
+  see [`samples/demo/LICENSE.txt`](samples/demo/LICENSE.txt)).
+- Install, update and uninstall details: [`docs/INSTALL.md`](docs/INSTALL.md); how a release is cut and
+  published: [`docs/PUBLISHING.md`](docs/PUBLISHING.md).
 
 ---
 
