@@ -139,7 +139,6 @@ jobs:
           --icon ${{ matrix.icon }}
           --channel ${{ matrix.channel }}
           --runtime ${{ matrix.rid }}
-          --noPortable
           --outputDir Releases
 
       - uses: actions/upload-artifact@v4
