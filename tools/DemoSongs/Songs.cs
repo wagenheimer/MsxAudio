@@ -29,9 +29,9 @@ internal static class Songs
     {
         var score = new Score { Name = "01 - Scope Dreams", Bpm = 122, TailBeats = 6 };
 
-        Part lead = score.New(Chip.Psg, 0, volume: 13);
-        Part bass = score.New(Chip.Psg, 1, volume: 14);
-        Part arp = score.New(Chip.Psg, 2, volume: 8);
+        Part lead = score.New(Chip.Psg, 0, volume: 13, pluck: 0.3);
+        Part bass = score.New(Chip.Psg, 1, volume: 14, pluck: 0.25);
+        Part arp = score.New(Chip.Psg, 2, volume: 6, pluck: 0.55);
 
         // Am | F | C | G, twice.
         int[][] roots = { new[] { 45 }, new[] { 41 }, new[] { 48 }, new[] { 43 } };
@@ -134,10 +134,10 @@ internal static class Songs
     {
         var score = new Score { Name = "03 - Cartridge Boogie", Bpm = 148, TailBeats = 4 };
 
-        Part bass = score.New(Chip.Psg, 0, volume: 13);
+        Part bass = score.New(Chip.Psg, 0, volume: 13, pluck: 0.25);
         Part drums = score.New(Chip.Psg, 2, noise: true);
-        Part lead = score.New(Chip.Scc, 0, volume: 14, wave: Waves.Square(0.35));
-        Part harmony = score.New(Chip.Scc, 1, volume: 8, wave: Waves.Saw());
+        Part lead = score.New(Chip.Scc, 0, volume: 14, wave: Waves.Square(0.35), pluck: 0.3);
+        Part harmony = score.New(Chip.Scc, 1, volume: 8, wave: Waves.Saw(), pluck: 0.4);
 
         // Twelve-bar blues in E, played twice.
         int[] roots = { 40, 40, 40, 40, 45, 45, 40, 40, 47, 45, 40, 47 };
@@ -187,16 +187,17 @@ internal static class Songs
     }
 
     // ------------------------------------------------------------------------------------------
-    // 04 - Ode to Joy (Beethoven, 1824 — public domain): melody, a diatonic third below and the
-    // bass, on the three PSG channels.
+    // 04 - Ode to Joy (Beethoven, 1824 — public domain): a music-box reading on the SCC. The plucked
+    // envelope plus a soft wavetable is as close to a piano as the MSX gets.
     // ------------------------------------------------------------------------------------------
     private static Score OdeToJoy()
     {
-        var score = new Score { Name = "04 - Ode to Joy", Bpm = 108, TailBeats = 4 };
+        var score = new Score { Name = "04 - Ode to Joy", Bpm = 96, TailBeats = 4 };
 
-        Part melody = score.New(Chip.Psg, 0, volume: 13);
-        Part harmony = score.New(Chip.Psg, 1, volume: 9);
-        Part bass = score.New(Chip.Psg, 2, volume: 12);
+        Part melody = score.New(Chip.Scc, 0, volume: 14, wave: Waves.Sine(0.22), pluck: 0.45);
+        Part harmony = score.New(Chip.Scc, 1, volume: 9, wave: Waves.Sine(0.38), pluck: 0.5);
+        Part bass = score.New(Chip.Scc, 2, volume: 10, wave: Waves.Triangle(), pluck: 0.3);
+        Part arp = score.New(Chip.Scc, 3, volume: 5, wave: Waves.Sine(0.12), pluck: 0.7);
 
         // The theme, in D major: two phrases, the contrasting one, then the first again.
         string[] phrases =
@@ -220,28 +221,45 @@ internal static class Songs
 
         Harmonize(melody, harmony, DMajor, DTonic, degreesDown: 2, volumeCap: 9);
 
-        // Bass: each phrase sits on its own harmony (D, D, G, D / G, D, D, A).
+        // Two bars per phrase, each on its own harmony: D, D, G, D / G, D, D, A.
         int[] bassRoots = { 38, 38, 43, 38, 43, 38, 38, 45 };
+        int[][] chords =
+        {
+            new[] { 62, 66, 69 },   // D
+            new[] { 62, 66, 69 },
+            new[] { 59, 62, 67 },   // G
+            new[] { 62, 66, 69 },
+            new[] { 59, 62, 67 },   // G
+            new[] { 62, 66, 69 },   // D
+            new[] { 62, 66, 69 },   // D
+            new[] { 61, 64, 69 },   // A
+        };
+
         for (int i = 0; i < bassRoots.Length; i++)
         {
-            BassBar(bass, i * 8, bassRoots[i]);
-            BassBar(bass, i * 8 + 4, bassRoots[i]);
+            for (int bar = 0; bar < 2; bar++)
+            {
+                double start = i * 8 + bar * 4;
+                bass.Add(start, 1.9, bassRoots[i]);
+                bass.Add(start + 2, 1.9, bassRoots[i] + 7);
+                Arpeggio(arp, start, chords[i], stepSixteenths: 2, octaves: 2);
+            }
         }
 
         return score;
     }
 
     // ------------------------------------------------------------------------------------------
-    // 05 - Greensleeves (traditional English, 16th century — public domain): in 6/8, with a
-    // broken-chord harp under the melody.
+    // 05 - Greensleeves (traditional English, 16th century — public domain): in 6/8, a plucked harp
+    // under the melody, all on the SCC.
     // ------------------------------------------------------------------------------------------
     private static Score Greensleeves()
     {
         var score = new Score { Name = "05 - Greensleeves", Bpm = 126, TailBeats = 6 };
 
-        Part melody = score.New(Chip.Psg, 0, volume: 13);
-        Part harp = score.New(Chip.Psg, 1, volume: 7);
-        Part bass = score.New(Chip.Psg, 2, volume: 12);
+        Part melody = score.New(Chip.Scc, 0, volume: 14, wave: Waves.Sine(0.15), pluck: 0.4);
+        Part harp = score.New(Chip.Scc, 1, volume: 7, wave: Waves.Sine(0.3), pluck: 0.75);
+        Part bass = score.New(Chip.Scc, 2, volume: 9, wave: Waves.Triangle(), pluck: 0.25);
 
         // Eight bars of 6/8 (three quarter-note beats each) with a one-eighth pickup.
         string[] verse =
@@ -273,7 +291,7 @@ internal static class Songs
             double start = bar * 3;
             int root = chords[bar % 4];
             HarpBar(harp, start, root);
-            bass.Add(start, 2.7, root - 24, 12);
+            bass.Add(start, 2.7, root - 12, 9);
         }
 
         return score;

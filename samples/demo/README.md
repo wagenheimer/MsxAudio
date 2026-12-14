@@ -13,10 +13,15 @@ dotnet run --project tools/DemoSongs -- samples/demo
 | `01 - Scope Dreams.vgm` | PSG | original, 122 BPM, A minor: lead, walking bass, sixteenth arpeggios |
 | `02 - Sunrise Over SCC.vgm` | SCC | original, 108 BPM, F major: organ lead, octave echo, saw bass, broken-chord pad |
 | `03 - Cartridge Boogie.vgm` | PSG + SCC | original, 148 BPM: shuffle bass and noise drums on the PSG, square lead and harmony on the SCC |
-| `04 - Ode to Joy.vgm` | PSG | Beethoven (1824, public domain), melody + diatonic third + bass |
-| `05 - Greensleeves.vgm` | PSG | traditional English (public domain), 6/8, harp arpeggios under the melody |
+| `04 - Ode to Joy.vgm` | SCC | Beethoven (1824, public domain), music-box arrangement: plucked melody, third below, bass and arpeggio |
+| `05 - Greensleeves.vgm` | SCC | traditional English (public domain), 6/8, plucked harp under the melody |
 
 At runtime the files are copied to `<MSXMusic>/MSXScope Demo` on first launch (and when a new release
-adds tracks). Existing files are never overwritten, so renaming or deleting one is safe.
+ships a different set). The rest of the folder is never touched.
+
+Two details in the renderer are what keep these listenable: the PSG mixer is initialised explicitly
+(register 7 = `0x38`; the chip's power-on value leaves the noise generator on, which hisses under
+everything), and every note has a short attack/release plus an optional pluck decay instead of switching
+the square wave on and off.
 
 License: **CC0 1.0** — see [LICENSE.txt](LICENSE.txt).

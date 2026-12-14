@@ -113,17 +113,73 @@ public sealed partial class VisualizerGame : Game
         _playlistLastSelected = -1;
 
         CancellationToken token = _listCts.Token;
+        string[] extraRoots = _libraryRoots.Where(Directory.Exists).ToArray();
         _listScan = Task.Run(() =>
         {
             try
             {
-                return Library.Scan(dir, recursive, token, count => _listScanProgress = count);
+                ScanResult result = Library.Scan(dir, recursive, token, count => _listScanProgress = count);
+
+                // Extra library folders (a game's own cache, for example) are always recursive: their
+                // packages live several levels down (<rom>/generations/<generation>/Audio/...).
+                foreach (string root in extraRoots)
+                {
+                    if (token.IsCancellationRequested)
+                        return null;
+
+                    ScanResult more = Library.Scan(root, recursive: true, token);
+                    result.Files.AddRange(more.Files);
+                    result.Folders += more.Folders;
+                    result.Error ??= more.Error;
+                }
+
+                PruneStalePackages(result.Files);
+                return result;
             }
             catch (OperationCanceledException)
             {
                 return null;
             }
         }, token);
+    }
+
+    /// <summary>
+    /// Keeps one package per game/variant: a game that re-extracts writes a new generation of the same
+    /// songs, and listing every generation would multiply the playlist. The newest file wins.
+    /// </summary>
+    private static void PruneStalePackages(List<VgmEntry> files)
+    {
+        var stale = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+
+        foreach (var group in files
+                     .Where(f => f.SongId is not null)
+                     .GroupBy(f => (f.GameId ?? f.Source ?? f.Path, f.Variant)))
+        {
+            string newest = group
+                .Select(f => f.Path)
+                .Distinct(StringComparer.OrdinalIgnoreCase)
+                .OrderByDescending(LastWrite)
+                .First();
+
+            foreach (string path in group.Select(f => f.Path).Distinct(StringComparer.OrdinalIgnoreCase))
+                if (!string.Equals(path, newest, StringComparison.OrdinalIgnoreCase))
+                    stale.Add(path);
+        }
+
+        if (stale.Count > 0)
+            files.RemoveAll(f => stale.Contains(f.Path));
+    }
+
+    private static long LastWrite(string path)
+    {
+        try
+        {
+            return File.GetLastWriteTimeUtc(path).Ticks;
+        }
+        catch (Exception)
+        {
+            return 0;
+        }
     }
 
     /// <summary>Called from Update: consumes a finished background scan.</summary>
@@ -553,6 +609,8 @@ public sealed partial class VisualizerGame : Game
         Text("LIBRARY", x + 14, y + 12, TextColor, 2);
         _openFolderHit = new Rectangle(x + w - 78, y + 9, 64, 24);
         DrawButton(_openFolderHit, "OPEN", false, Accent);
+        _rootsButtonHit = new Rectangle(x + w - 178, y + 9, 94, 24);
+        DrawButton(_rootsButtonHit, _libraryRoots.Count > 0 ? $"FOLDERS {_libraryRoots.Count + 1}" : "FOLDERS", false, Dim);
         int packs = _tracks.Where(t => t.SongId is not null).Select(t => t.Path).Distinct().Count();
         Text($"{packs} PACK(S) / {_tracks.Count} TRACK(S)", x + 14, y + 34, Dim);
 

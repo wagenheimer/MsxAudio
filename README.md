@@ -238,6 +238,12 @@ The root remains the user's music folder plus `MSXMusic` (Windows, Linux/XDG and
 configuration next to one executable affects that application; use the per-user configuration or the
 environment variable when all games and MSXScope must share a moved library.
 
+**Games that keep their own cache** (King's Valley 1 writes its extraction under
+`%LOCALAPPDATA%\KingsValley1`) are not inside `MSXMusic`, so open **FOLDERS** in the library panel (or
+press **F6**) and add their folder once: it is scanned recursively on every start, so new extractions
+appear by themselves. The newest package of each game/variant wins, so the generations a game keeps do
+not multiply the playlist.
+
 New producers use stable lowercase ids and separate cartridge variants:
 
 ```text

@@ -541,6 +541,7 @@ public sealed partial class VisualizerGame : Game
             "TAB / HEADER   SPECTRUM / PIANO ROLL / PIANO",
             "F2 / CTRL+O    OPEN FOLDER (RECURSIVE OPTION)",
             "F3             EXTRACT MUSIC FROM A CARTRIDGE",
+            "F6             LIBRARY FOLDERS (EXTRA ROOTS)",
             "E              EXPORT AUDIO: WAV / MP3 / MIDI",            "F5             RESCAN THE CURRENT FOLDER",
             "UP / DOWN      MOVE THE TRACK CURSOR (HOLD TO REPEAT)",
             "PAGE UP/DOWN   MOVE THE CURSOR A PAGE · HOME / END",

@@ -13,7 +13,7 @@ namespace Wagenheimer.MsxAudio.Scope;
 
 public sealed partial class VisualizerGame : Game
 {
-    private enum DialogKind { None, Folder, Profile, Extract, Edit, Export }
+    private enum DialogKind { None, Folder, Profile, Extract, Edit, Export, Roots }
 
     private DialogKind _dialog;
 
@@ -38,7 +38,7 @@ public sealed partial class VisualizerGame : Game
     private BrowserPick _browserPick;
 
     /// <summary>What the folder browser is choosing, if anything (it returns to the extract dialog).</summary>
-    private enum BrowserPick { None, Rom, Profile, Folder }
+    private enum BrowserPick { None, Rom, Profile, Folder, LibraryRoot }
     private readonly List<(Rectangle Rect, int Index)> _browserDirHit = new();
     private readonly List<(Rectangle Rect, int Index)> _browserFileHit = new();
     private readonly List<(Rectangle Rect, string Path)> _browserCrumbHit = new();
@@ -237,10 +237,16 @@ public sealed partial class VisualizerGame : Game
     /// </summary>
     private void CancelFolderDialog()
     {
-        bool backToExtract = _browserPick != BrowserPick.None;
+        bool backToRoots = _browserPick == BrowserPick.LibraryRoot;
+        bool backToExtract = _browserPick is BrowserPick.Rom or BrowserPick.Profile or BrowserPick.Folder;
         CloseDialog();
 
-        if (backToExtract)
+        if (backToRoots)
+        {
+            _browserPick = BrowserPick.None;
+            _dialog = DialogKind.Roots;
+        }
+        else if (backToExtract)
         {
             _browserPick = BrowserPick.None;
             _dialog = DialogKind.Extract;
@@ -369,6 +375,8 @@ public sealed partial class VisualizerGame : Game
             HandleEditInput();
         else if (_dialog == DialogKind.Export)
             HandleExportInput();
+        else if (_dialog == DialogKind.Roots)
+            HandleRootsInput();
     }
 
     private void HandleFolderDialogInput()
@@ -413,6 +421,8 @@ public sealed partial class VisualizerGame : Game
         {
             if (_browserPick == BrowserPick.Folder)
                 PickOutFolder(_browserDir);
+            else if (_browserPick == BrowserPick.LibraryRoot)
+                PickLibraryRoot(_browserDir);
             else if (_browserFocusFiles)
                 PlayBrowserFile();
             else if (_browserRows.Count > 0)
@@ -493,6 +503,8 @@ public sealed partial class VisualizerGame : Game
         {
             if (_browserPick == BrowserPick.Folder)
                 PickOutFolder(_browserDir);
+            else if (_browserPick == BrowserPick.LibraryRoot)
+                PickLibraryRoot(_browserDir);
             else
                 PlayBrowserFile();
 
@@ -722,6 +734,9 @@ public sealed partial class VisualizerGame : Game
                 break;
             case DialogKind.Export:
                 DrawExportDialog();
+                break;
+            case DialogKind.Roots:
+                DrawRootsDialog();
                 break;
         }
     }

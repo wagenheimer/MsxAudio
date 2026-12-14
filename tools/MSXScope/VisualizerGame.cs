@@ -168,6 +168,7 @@ public sealed partial class VisualizerGame : Game
         string? startFolder = null, bool? recursive = null)
     {
         _settings = VisualizerSettings.Load();
+        LoadLibraryRoots();
         if (recursive is not null)
             _settings.Recursive = recursive.Value;
 
@@ -320,6 +321,8 @@ public sealed partial class VisualizerGame : Game
                 OpenProfileDialog();
             else if (dialog.Equals("help", StringComparison.OrdinalIgnoreCase))
                 _showHelp = true;
+            else if (dialog.Equals("roots", StringComparison.OrdinalIgnoreCase))
+                OpenRootsDialog();
             else if (dialog.Equals("rom", StringComparison.OrdinalIgnoreCase))
             {
                 OpenExtractDialog();

@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Globalization;
 using System.IO;
 using System.Reflection;
 
@@ -11,16 +12,20 @@ namespace Wagenheimer.MsxAudio.Scope;
 /// something to listen to instead of an empty list.
 /// </summary>
 /// <remarks>
-/// The files are never overwritten: a renamed or deleted song stays that way, because the folder
-/// belongs to the user. The marker file records which set has already been unpacked.
+/// The files are only replaced when the bundled set changes (<see cref="SetVersion"/>): a folder that
+/// already has the current set is left exactly as it is, so renaming or deleting a song sticks. Your
+/// own files are never touched.
 /// </remarks>
 internal static class DemoLibrary
 {
     /// <summary>Folder inside the shared music root.</summary>
     public const string FolderName = "MSXScope Demo";
 
-    /// <summary>Marker (relative to the folder) with the version whose set was unpacked.</summary>
+    /// <summary>Marker (inside the folder) naming the set that is already unpacked.</summary>
     private const string Marker = ".installed";
+
+    /// <summary>Bumped whenever the songs themselves change, so existing installs are refreshed.</summary>
+    private const int SetVersion = 2;
 
     private const string ResourcePrefix = "MsxAudio.Demo.";
 
@@ -35,17 +40,17 @@ internal static class DemoLibrary
         * 01 - Scope Dreams      original, PSG (AY-3-8910)
         * 02 - Sunrise Over SCC  original, Konami SCC (five wavetable channels)
         * 03 - Cartridge Boogie  original, PSG + SCC
-        * 04 - Ode to Joy        Ludwig van Beethoven, 1824 - public domain, arranged for the PSG
-        * 05 - Greensleeves      traditional English (16th century) - public domain, arranged for the PSG
+        * 04 - Ode to Joy        Ludwig van Beethoven, 1824 - public domain, music-box arrangement
+        * 05 - Greensleeves      traditional English (16th century) - public domain, harp arrangement
 
         They are plain VGM files (the register writes the chips receive), so you can open them in any
-        VGM player, drop your own .vgm files in this folder, or delete this folder entirely: MSXScope
-        only recreates the files when a new version brings new songs, and never overwrites yours.
+        VGM player or drop your own .vgm files in this folder. MSXScope only replaces these files when a
+        new version brings a different set of songs; the rest of the folder is yours.
 
         https://github.com/wagenheimer/MsxAudio
         """;
 
-    /// <summary>Copies any missing demo song into <paramref name="root"/> (the shared music folder).</summary>
+    /// <summary>Unpacks the bundled songs into <paramref name="root"/> (the shared music folder).</summary>
     /// <returns>The folder that holds the songs.</returns>
     public static string EnsureInstalled(string root)
     {
@@ -56,8 +61,9 @@ internal static class DemoLibrary
             Directory.CreateDirectory(folder);
 
             string markerPath = Path.Combine(folder, Marker);
-            string version = AppVersion.Value;
-            if (File.Exists(markerPath) && File.ReadAllText(markerPath).Trim() == version)
+            string marker = SetVersion.ToString(CultureInfo.InvariantCulture);
+            if (File.Exists(markerPath) &&
+                File.ReadAllText(markerPath).Trim().Equals(marker, StringComparison.Ordinal))
                 return folder;
 
             Assembly assembly = typeof(DemoLibrary).Assembly;
@@ -66,19 +72,15 @@ internal static class DemoLibrary
                 string name = resource[ResourcePrefix.Length..];
                 string path = Path.Combine(folder, name);
 
-                if (!File.Exists(path))
-                {
-                    using Stream source = assembly.GetManifestResourceStream(resource)!;
-                    using FileStream target = File.Create(path);
-                    source.CopyTo(target);
-                }
+                using Stream source = assembly.GetManifestResourceStream(resource)!;
+                using FileStream target = File.Create(path);
+                source.CopyTo(target);
             }
 
             string readmePath = Path.Combine(folder, "README.txt");
-            if (!File.Exists(readmePath))
-                File.WriteAllText(readmePath, Readme);
+            File.WriteAllText(readmePath, Readme);
 
-            File.WriteAllText(markerPath, version);
+            File.WriteAllText(markerPath, marker);
         }
         catch (Exception ex)
         {

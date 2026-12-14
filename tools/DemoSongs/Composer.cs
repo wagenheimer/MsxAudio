@@ -32,6 +32,15 @@ internal sealed class Part
     /// <summary>Default volume for notes (PSG and SCC: 0..15).</summary>
     public int Volume { get; init; } = 13;
 
+    /// <summary>
+    /// How much the note decays while it sounds: 0 keeps the level flat (an organ), 1 fades almost
+    /// to silence (a plucked string, a music box).
+    /// </summary>
+    public double Pluck { get; init; }
+
+    /// <summary>Short attack and release ramps, so square waves do not click at every note.</summary>
+    public bool Soft { get; init; } = true;
+
     public List<Note> Notes { get; } = new();
 
     /// <summary>Adds one note starting at <paramref name="beat"/>.</summary>
@@ -95,9 +104,19 @@ internal sealed class Score
 
     public List<Part> Parts { get; } = new();
 
-    public Part New(Chip chip, int channel, int volume = 13, sbyte[]? wave = null, bool noise = false)
+    public Part New(Chip chip, int channel, int volume = 13, sbyte[]? wave = null, bool noise = false,
+        double pluck = 0)
     {
-        var part = new Part { Chip = chip, Channel = channel, Volume = volume, Wave = wave, Noise = noise };
+        var part = new Part
+        {
+            Chip = chip,
+            Channel = channel,
+            Volume = volume,
+            Wave = wave,
+            Noise = noise,
+            Pluck = pluck,
+        };
+
         Parts.Add(part);
         return part;
     }
@@ -164,6 +183,57 @@ internal static class VgmRenderer
             Scc(at, 3, 0, mask);
         }
 
+        // A soft attack, an optional decay across the note (plucked/bell timbres) and a short release:
+        // square waves switch hard, and without this every note change clicks.
+        void Envelope(Part part, Note note, long start, long end)
+        {
+            void Level(long at, int value)
+            {
+                value = Math.Clamp(value, 0, 15);
+                if (part.Chip == Chip.Psg)
+                    Psg(at, 8 + part.Channel, value);
+                else
+                    Scc(at, 2, part.Channel, value);
+            }
+
+            long length = Math.Max(1, end - start);
+            int volume = note.Volume;
+
+            if (!part.Soft)
+            {
+                Level(start, volume);
+                Level(end, 0);
+                return;
+            }
+
+            long attack = Math.Min((long)(0.004 * SampleRate), length / 10);
+            Level(start, Math.Max(1, volume * 6 / 10));
+            if (attack > 0)
+                Level(start + attack, volume);
+
+            if (part.Pluck > 0)
+            {
+                for (int i = 1; i <= 3; i++)
+                {
+                    long at = start + length * i / 4;
+                    if (at >= end)
+                        break;
+
+                    double scale = 1 - part.Pluck * i / 4.0;
+                    Level(at, Math.Max(1, (int)Math.Round(volume * scale)));
+                }
+            }
+
+            long release = Math.Min((long)(0.015 * SampleRate), length / 4);
+            if (release > 1)
+            {
+                Level(end - release, Math.Max(1, volume / 3));
+                Level(end - release / 2, Math.Max(1, volume / 6));
+            }
+
+            Level(end, 0);
+        }
+
         // Wave tables go in once, at the very top: every channel can then be retuned freely.
         long waveTime = 0;
         foreach (Part part in score.Parts.Where(p => p.Chip == Chip.Scc && p.Wave is not null))
@@ -174,6 +244,11 @@ internal static class VgmRenderer
             for (int i = 0; i < 32; i++)
                 Scc(waveTime++, 0, page + i, part.Wave![i]);
         }
+
+        // The PSG powers up with register 7 = 0, which means "tone AND noise on every channel": the
+        // noise generator would hiss under the whole song. Write the mixer explicitly before the
+        // first note (bits 0-2 mute the tone, bits 3-5 mute the noise, so 0x38 = tones only).
+        Mixer(0);
 
         foreach (Part part in score.Parts)
         {
@@ -205,6 +280,10 @@ internal static class VgmRenderer
                     continue;
                 }
 
+                // Attack / pluck / release curve, written straight into the event list (volume writes
+                // depend on nothing, so they do not need to go through the ordered actions).
+                Envelope(part, note, start, end);
+
                 if (part.Chip == Chip.Psg)
                 {
                     int channel = part.Channel;
@@ -221,10 +300,8 @@ internal static class VgmRenderer
 
                         Psg(start, channel * 2, period & 0xFF);
                         Psg(start, channel * 2 + 1, (period >> 8) & 0x0F);
-                        Psg(start, 8 + channel, note.Volume);
                     });
 
-                    At(end, () => Psg(end, 8 + channel, 0));
                     continue;
                 }
 
@@ -240,15 +317,10 @@ internal static class VgmRenderer
                         Scc(start, 1, sccChannel * 2 + 1, (sccPeriod >> 8) & 0x0F);
                     }
 
-                    Scc(start, 2, sccChannel, note.Volume);
                     SccKeyChange(start, sccChannel, true);
                 });
 
-                At(end, () =>
-                {
-                    Scc(end, 2, sccChannel, 0);
-                    SccKeyChange(end, sccChannel, false);
-                });
+                At(end, () => SccKeyChange(end, sccChannel, false));
             }
         }
 

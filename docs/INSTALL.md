@@ -89,12 +89,12 @@ On the first launch — and after an update that adds tracks — MSXScope copies
 | 01 - Scope Dreams | PSG |
 | 02 - Sunrise Over SCC | SCC |
 | 03 - Cartridge Boogie | PSG + SCC |
-| 04 - Ode to Joy (Beethoven, public domain) | PSG |
-| 05 - Greensleeves (traditional, public domain) | PSG |
+| 04 - Ode to Joy (Beethoven, public domain) | SCC |
+| 05 - Greensleeves (traditional, public domain) | SCC |
 
 They are CC0, so they can be copied, remixed and published freely
-([`samples/demo/LICENSE.txt`](../samples/demo/LICENSE.txt)). The player only writes files that are
-missing: renaming or deleting one is permanent until a new version brings new songs.
+([`samples/demo/LICENSE.txt`](../samples/demo/LICENSE.txt)). Files are only replaced when a new release
+brings a different set; the rest of the folder stays yours.
 
 ## Troubleshooting updates
 

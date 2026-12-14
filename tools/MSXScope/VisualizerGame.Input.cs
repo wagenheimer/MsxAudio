@@ -79,6 +79,9 @@ public sealed partial class VisualizerGame : Game
         if (Pressed(Keys.F3))
             OpenExtractDialog();
 
+        if (Pressed(Keys.F6))
+            OpenRootsDialog();
+
         if (Pressed(Keys.E))
             OpenExportDialog();
 
@@ -353,6 +356,12 @@ public sealed partial class VisualizerGame : Game
             if (_openFolderHit.Contains(p) || (_player is null && _emptyOpenHit.Contains(p)))
             {
                 OpenFolderDialog();
+                return;
+            }
+
+            if (_rootsButtonHit.Contains(p))
+            {
+                OpenRootsDialog();
                 return;
             }
 

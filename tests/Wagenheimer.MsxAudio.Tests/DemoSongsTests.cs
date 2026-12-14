@@ -30,14 +30,31 @@ public class DemoSongsTests
     }
 
     [Fact]
-    public void The_originals_use_both_chips_and_the_public_domain_ones_stay_on_the_psg()
+    public void The_originals_use_both_chips_and_the_arrangements_are_scc()
     {
         VgmFile boogie = VgmFile.Load(Path.Combine(Samples, "03 - Cartridge Boogie.vgm"));
         Assert.Contains(boogie.Events, e => e.Kind == VgmEventKind.Scc);
         Assert.Contains(boogie.Events, e => e.Kind == VgmEventKind.Psg);
 
+        // The public-domain pieces are played by the SCC wavetables (a plucked, music-box timbre).
         VgmFile ode = VgmFile.Load(Path.Combine(Samples, "04 - Ode to Joy.vgm"));
-        Assert.DoesNotContain(ode.Events, e => e.Kind == VgmEventKind.Scc);
+        Assert.True(ode.Events.Count(e => e.Kind == VgmEventKind.Scc) > 100);
+        Assert.DoesNotContain(ode.Events, e => e.Kind == VgmEventKind.Psg && e.P0 is not (7 or 13));
+    }
+
+    [Fact]
+    public void The_psg_mixer_is_initialised_so_the_noise_generator_stays_quiet()
+    {
+        // Register 7 = 0x38 (0b00111000): the three tones on, the three noise channels off. The chip's
+        // power-on value is 0, which leaves noise on every channel and hisses under the music.
+        foreach (string file in new[] { "01 - Scope Dreams.vgm", "03 - Cartridge Boogie.vgm" })
+        {
+            VgmFile vgm = VgmFile.Load(Path.Combine(Samples, file));
+            VgmEvent mixer = vgm.Events.First(e => e.Kind == VgmEventKind.Psg && e.P0 == 7);
+
+            Assert.Equal(0, (int)mixer.Sample);
+            Assert.Equal(0x38, (int)mixer.P1);
+        }
     }
 
     [Fact]

@@ -61,6 +61,11 @@ O **MSXScope** sai para seis alvos, autocontido: Windows (x64, arm64) em `.zip`,
 O extrator embutido não precisa do openMSX. Se você quiser o caminho de referência, o próprio player baixa o
 openMSX para você. **Nenhuma ROM nem música extraída é distribuída:** você usa o seu cartucho.
 
+**Jogos que guardam a própria cache** (o King's Valley 1 grava em `%LOCALAPPDATA%\KingsValley1`) não ficam
+dentro de `MSXMusic`. Abra **FOLDERS** no painel da biblioteca (ou tecle **F6**) e adicione a pasta uma vez: ela
+é varrida recursivamente em toda abertura, então novas extrações aparecem sozinhas (das gerações que o jogo
+mantém, vale o pacote mais recente de cada jogo/versão).
+
 ## Usar a biblioteca
 
 Os dois pacotes estão no NuGet:

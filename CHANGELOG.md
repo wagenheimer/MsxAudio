@@ -6,6 +6,21 @@ All notable changes to this package are documented here. The format follows
 
 ## [Unreleased]
 
+### Fixed
+- **The demo songs no longer hiss.** The composer never wrote the PSG mixer register, so the chip kept
+  its power-on value (tone *and* noise on every channel) and the noise generator ran under the whole
+  song. The mixer is now set explicitly (0x38) before the first note.
+- Every note gets a short attack/release and the SCC parts a pluck decay, so notes stop clicking and
+  sound less like a raw square wave.
+- Ode to Joy and Greensleeves are arranged for the SCC with soft wavetables (a plucked, music-box-like
+  timbre) instead of three PSG squares.
+
+### Added
+- **Library folders (F6):** extra folders scanned together with `MSXMusic`, for games that keep their own
+  extraction cache (King's Valley 1 writes under `%LOCALAPPDATA%\KingsValley1`). They are scanned
+  recursively on every start, and only the newest package of each game/variant is listed, so a game's
+  generations do not multiply the playlist.
+
 ### Added
 - **MSXScope installer with background auto-update (Velopack).** `MSXScope-win-Setup.exe` installs per
   user, adds a Start menu shortcut and keeps itself current from the GitHub releases: the delta package

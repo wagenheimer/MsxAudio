@@ -16,6 +16,12 @@ public sealed class VisualizerSettings
     public string? LastFolder { get; set; }
     public bool Recursive { get; set; }
     public List<string> RecentFolders { get; set; } = new();
+
+    /// <summary>
+    /// Extra folders scanned together with the main library (e.g. a game's own extraction cache, which
+    /// is not inside <c>MSXMusic</c>). Always scanned recursively.
+    /// </summary>
+    public List<string> LibraryRoots { get; set; } = new();
     public string Profile { get; set; } = "stereo";
     public string View { get; set; } = "spectrum";
     public float Volume { get; set; } = 1f;
