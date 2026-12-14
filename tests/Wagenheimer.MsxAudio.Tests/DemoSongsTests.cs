@@ -1,4 +1,3 @@
-using System.Runtime.CompilerServices;
 using Wagenheimer.MsxAudio.Vgm;
 using Xunit;
 
@@ -12,7 +11,6 @@ namespace Wagenheimer.MsxAudio.Tests;
 public class DemoSongsTests
 {
     private static string Samples => Path.Combine(RepositoryRoot(), "samples", "demo");
-
     [Fact]
     public void Every_demo_song_is_a_valid_vgm_with_music_in_it()
     {
@@ -50,9 +48,22 @@ public class DemoSongsTests
         Assert.Contains("Ode to Joy", licence);
     }
 
-    private static string RepositoryRoot([CallerFilePath] string path = "")
+    /// <summary>
+    /// Walks up from the test assembly until it finds the solution file. <c>[CallerFilePath]</c> would
+    /// bake the build machine's path into the binary, which does not exist when the tests run.
+    /// </summary>
+    private static string RepositoryRoot()
     {
-        // .../tests/Wagenheimer.MsxAudio.Tests/DemoSongsTests.cs -> repository root
-        return Path.GetFullPath(Path.Combine(Path.GetDirectoryName(path)!, "..", ".."));
+        string? directory = AppContext.BaseDirectory;
+        while (directory is not null)
+        {
+            if (File.Exists(Path.Combine(directory, "MsxAudio.slnx")))
+                return directory;
+
+            directory = Path.GetDirectoryName(directory);
+        }
+
+        throw new DirectoryNotFoundException(
+            $"repository root not found above {AppContext.BaseDirectory}");
     }
 }
