@@ -371,11 +371,11 @@ public sealed partial class VisualizerGame : Game
 
         // Whatever is stopping the channel from being heard, and where its note is, on the right.
         string status = "";
-        if (_player.ChannelMuted[_pianoChannel])
+        if (player.ChannelMuted[_pianoChannel])
             status = "MUTED";
-        else if (_pianoChannel < 3 ? !_player.PsgEnabled : !_player.SccEnabled)
+        else if (_pianoChannel < 3 ? !player.PsgEnabled : !player.SccEnabled)
             status = "CHIP OFF";
-        else if (_player.SoloChannel is int solo && solo != _pianoChannel)
+        else if (player.SoloChannel is int solo && solo != _pianoChannel)
             status = "SOLOED OUT";
 
         if (targetNote >= 0 && targetNote < _pianoBaseMidi)
